@@ -1,0 +1,16 @@
+.product-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.product-table th,
+.product-table td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+.product-table th{
+    background:#1976d2;
+    color:white;
+}

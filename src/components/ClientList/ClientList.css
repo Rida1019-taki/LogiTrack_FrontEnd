@@ -1,0 +1,21 @@
+.client-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.client-table th,
+.client-table td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+.client-table th{
+    background:#1976d2;
+    color:white;
+}
+
+.client-table button{
+    margin-right:5px;
+    padding:6px 12px;
+}

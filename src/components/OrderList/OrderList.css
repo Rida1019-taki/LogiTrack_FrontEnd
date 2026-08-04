@@ -1,0 +1,16 @@
+.order-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.order-table th,
+.order-table td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+.order-table th{
+    background:#1976d2;
+    color:white;
+}
