@@ -1,21 +1,67 @@
-.client-table{
+.table{
+
     width:100%;
+
     border-collapse:collapse;
+
     background:white;
+
+    margin-top:20px;
+
 }
 
-.client-table th,
-.client-table td{
-    padding:15px;
-    border-bottom:1px solid #ddd;
-}
+.table th{
 
-.client-table th{
-    background:#1976d2;
+    background:#2563eb;
+
     color:white;
+
+    padding:12px;
+
 }
 
-.client-table button{
-    margin-right:5px;
+.table td{
+
+    padding:12px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+.table tr:hover{
+
+    background:#f7f7f7;
+
+}
+
+.table a{
+
+    text-decoration:none;
+
+    margin-right:10px;
+
+    color:#2563eb;
+
+}
+
+.table button{
+
     padding:6px 12px;
+
+    border:none;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    margin-right:8px;
+
+}
+
+.delete{
+
+    background:#ef4444;
+
+    color:white;
+
 }

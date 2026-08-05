@@ -1,18 +1,36 @@
 import "./SearchBar.css";
 
 export default function SearchBar({
+
                                       value,
+
                                       onChange,
-                                      placeholder = "Search..."
-                                  }) {
-    return (
+
+                                      onSearch,
+
+                                      placeholder="Rechercher..."
+
+                                  }){
+
+    return(
+
         <div className="search-bar">
+
             <input
                 type="text"
-                value={value}
-                onChange={onChange}
                 placeholder={placeholder}
+                value={value}
+                onChange={(e)=>onChange(e.target.value)}
             />
+
+            <button onClick={onSearch}>
+
+                Rechercher
+
+            </button>
+
         </div>
+
     );
+
 }

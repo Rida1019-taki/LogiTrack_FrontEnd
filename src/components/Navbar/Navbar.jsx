@@ -1,22 +1,27 @@
 import "./Navbar.css";
 
 export default function Navbar() {
+
+    const nom = localStorage.getItem("nom");
+    const prenom = localStorage.getItem("prenom");
+    const role = localStorage.getItem("role");
+
     return (
-        <header className="navbar">
+
+        <nav className="navbar">
+
             <h2>LogiTrack</h2>
 
-            <div className="navbar-right">
-                <span className="notification">🔔</span>
+            <div className="navbar-user">
 
-                <div className="profile">
-                    <img
-                        src="https://i.pravatar.cc/40"
-                        alt="profile"
-                    />
+                <span>{nom} {prenom}</span>
 
-                    <span>Admin</span>
-                </div>
+                <small>{role}</small>
+
             </div>
-        </header>
+
+        </nav>
+
     );
+
 }

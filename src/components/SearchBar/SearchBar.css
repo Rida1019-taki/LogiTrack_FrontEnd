@@ -1,16 +1,35 @@
 .search-bar{
-    margin:20px 0;
+
+    display:flex;
+
+    gap:10px;
+
 }
 
 .search-bar input{
-    width:100%;
-    padding:12px;
+
+    width:300px;
+
+    padding:10px;
+
     border:1px solid #ddd;
-    border-radius:8px;
-    outline:none;
-    font-size:16px;
+
+    border-radius:5px;
+
 }
 
-.search-bar input:focus{
-    border-color:#1976d2;
+.search-bar button{
+
+    padding:10px 20px;
+
+    border:none;
+
+    border-radius:5px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
 }

@@ -1,146 +1,118 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { Link, useNavigate } from "react-router-dom";
-import {
-    FaEnvelope,
-    FaLock,
-    FaEye,
-    FaEyeSlash,
-} from "react-icons/fa";
-
-import api from "../../services/api";
 import "./Login.css";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import authService from "../../services/authService";
+import { toast } from "react-toastify";
 
-const schema = yup.object({
-    email: yup
-        .string()
-        .email("Adresse e-mail invalide")
-        .required("L'adresse e-mail est obligatoire"),
+export default function Login() {
 
-    password: yup
-        .string()
-        .required("Le mot de passe est obligatoire")
-        .min(8, "Minimum 8 caractères"),
-});
-
-function Login() {
-    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
 
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm({
-        resolver: yupResolver(schema),
+    const [formData, setFormData] = useState({
+        email: "",
+        password: ""
     });
 
-    const onSubmit = async (data) => {
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+
+        const { name, value } = e.target;
+
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+
+    };
+
+    const handleSubmit = async (e) => {
+
+        e.preventDefault();
+
         try {
-            console.log("Request:", data);
 
-            const response = await api.post("/auth/login", {
-                email: data.email.trim(),
-                password: data.password,
-            });
+            setLoading(true);
 
-            console.log("STATUS =", response.status);
-            console.log("DATA =", response.data);
+            const response = await authService.login(formData);
 
-            localStorage.setItem("token", response.data.token);
-            localStorage.setItem("userId", response.data.userId);
-            localStorage.setItem("role", response.data.role);
-            localStorage.setItem("profileId", response.data.profileId);
+            const data = response.data;
 
-            console.log("TOKEN SAVED =", localStorage.getItem("token"));
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("userId", data.userId);
+            localStorage.setItem("nom", data.nom);
+            localStorage.setItem("prenom", data.prenom);
+            localStorage.setItem("email", data.email);
+            localStorage.setItem("role", data.role);
 
-            const role = response.data.role;
+            toast.success("Connexion réussie");
 
-            if (role === "ADMIN") {
-                navigate("/dashboard");
-            } else if (role === "MANAGER") {
-                navigate("/appointments");
-            } else {
-                navigate("/home");
-            }
+            navigate("/dashboard");
 
         } catch (error) {
-            console.log("STATUS =", error.response?.status);
-            console.log("DATA =", error.response?.data);
-            console.log(error);
+
+            toast.error(
+                error.response?.data?.message || "Email ou mot de passe incorrect"
+            );
+
+        } finally {
+
+            setLoading(false);
+
         }
+
     };
 
     return (
-        <div className="login-page">
-            <div className="login-card">
-                <div className="logo">+</div>
+
+        <div className="login">
+
+            <form
+                className="login-form"
+                onSubmit={handleSubmit}
+            >
 
                 <h2>Connexion</h2>
-                <p className="subtitle">
-                    Connectez-vous à votre compte
-                </p>
 
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <label>Adresse e-mail</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                />
 
-                    <div className="input-box">
-                        <FaEnvelope />
-                        <input
-                            type="email"
-                            placeholder="exemple@email.com"
-                            {...register("email")}
-                        />
-                    </div>
-                    <small>{errors.email?.message}</small>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Mot de passe"
+                    value={formData.password}
+                    onChange={handleChange}
+                    required
+                />
 
-                    <label>Mot de passe</label>
+                <button
+                    type="submit"
+                    disabled={loading}
+                >
+                    {loading ? "Connexion..." : "Se connecter"}
+                </button>
 
-                    <div className="input-box">
-                        <FaLock />
+                <p>
 
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="********"
-                            {...register("password")}
-                        />
-
-                        <button
-                            type="button"
-                            className="eye-btn"
-                            onClick={() => setShowPassword(!showPassword)}
-                        >
-                            {showPassword ? <FaEyeSlash /> : <FaEye />}
-                        </button>
-                    </div>
-
-                    <small>{errors.password?.message}</small>
-
-                    <div className="options">
-                        <label className="remember">
-                            <input type="checkbox" />
-                            Se souvenir de moi
-                        </label>
-
-                        <Link to="/forgot-password" className="forgot">
-                            Mot de passe oublié ?
-                        </Link>
-                    </div>
-
-                    <button type="submit" className="login-btn">
-                        Se connecter
-                    </button>
-                </form>
-
-                <p className="register-link">
                     Vous n'avez pas de compte ?
-                    <Link to="/register"> S'inscrire</Link>
-                </p>
-            </div>
-        </div>
-    );
-}
 
-export default Login;
+                    <Link to="/register">
+                        S'inscrire
+                    </Link>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    );
+
+}

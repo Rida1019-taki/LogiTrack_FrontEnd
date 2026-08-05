@@ -1,13 +1,21 @@
 import "./Sidebar.css";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
-export default function Sidebar(){
+export default function Sidebar() {
 
-    return(
+    const navigate = useNavigate();
+
+    const logout = () => {
+
+        localStorage.clear();
+
+        navigate("/login");
+
+    };
+
+    return (
 
         <aside className="sidebar">
-
-            <h2>LogiTrack</h2>
 
             <NavLink to="/dashboard">
                 Dashboard
@@ -18,23 +26,25 @@ export default function Sidebar(){
             </NavLink>
 
             <NavLink to="/products">
-                Products
+                Produits
             </NavLink>
 
             <NavLink to="/orders">
-                Orders
-            </NavLink>
-
-            <NavLink to="/users">
-                Users
+                Commandes
             </NavLink>
 
             <NavLink to="/profile">
                 Profile
             </NavLink>
 
+            <button onClick={logout}>
+
+                Déconnexion
+
+            </button>
+
         </aside>
 
-    )
+    );
 
 }

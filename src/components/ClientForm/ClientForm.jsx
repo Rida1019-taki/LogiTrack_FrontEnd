@@ -1,90 +1,141 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./ClientForm.css";
+import clientService from "../../services/clientService";
 
-export default function ClientForm({
-                                       initialData = {},
-                                       onSubmit,
-                                   }) {
-    const [client, setClient] = useState({
-        firstName: initialData.firstName || "",
-        lastName: initialData.lastName || "",
-        email: initialData.email || "",
-        phone: initialData.phone || "",
-        address: initialData.address || "",
+export default function ClientForm({ client, onClose, onSuccess }) {
+
+    const [formData, setFormData] = useState({
+        nom: "",
+        email: "",
+        telefone: "",
+        ville: ""
     });
 
+    useEffect(() => {
+
+        if (client && client.id) {
+
+            setFormData({
+                nom: client.nom,
+                email: client.email,
+                telefone: client.telefone,
+                ville: client.ville
+            });
+
+        }
+
+    }, [client]);
+
     const handleChange = (e) => {
-        setClient({
-            ...client,
-            [e.target.name]: e.target.value,
-        });
+
+        const { name, value } = e.target;
+
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
+
         e.preventDefault();
-        onSubmit(client);
+
+        try {
+
+            if (client && client.id) {
+
+                await clientService.update(client.id, formData);
+
+            } else {
+
+                await clientService.create(formData);
+
+            }
+
+            onSuccess();
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
     };
 
     return (
-        <form className="client-form" onSubmit={handleSubmit}>
 
-            <div className="form-group">
-                <label>First Name</label>
-                <input
-                    type="text"
-                    name="firstName"
-                    value={client.firstName}
-                    onChange={handleChange}
-                    required
-                />
+        <div className="modal">
+
+            <div className="modal-content">
+
+                <h2>
+
+                    {client && client.id ? "Modifier Client" : "Ajouter Client"}
+
+                </h2>
+
+                <form onSubmit={handleSubmit}>
+
+                    <input
+                        type="text"
+                        name="nom"
+                        placeholder="Nom"
+                        value={formData.nom}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        name="telefone"
+                        placeholder="Téléphone"
+                        value={formData.telefone}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        name="ville"
+                        placeholder="Ville"
+                        value={formData.ville}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <div className="buttons">
+
+                        <button type="submit">
+
+                            {client && client.id ? "Modifier" : "Ajouter"}
+
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={onClose}
+                        >
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
 
-            <div className="form-group">
-                <label>Last Name</label>
-                <input
-                    type="text"
-                    name="lastName"
-                    value={client.lastName}
-                    onChange={handleChange}
-                    required
-                />
-            </div>
+        </div>
 
-            <div className="form-group">
-                <label>Email</label>
-                <input
-                    type="email"
-                    name="email"
-                    value={client.email}
-                    onChange={handleChange}
-                    required
-                />
-            </div>
-
-            <div className="form-group">
-                <label>Phone</label>
-                <input
-                    type="text"
-                    name="phone"
-                    value={client.phone}
-                    onChange={handleChange}
-                    required
-                />
-            </div>
-
-            <div className="form-group">
-                <label>Address</label>
-                <textarea
-                    name="address"
-                    value={client.address}
-                    onChange={handleChange}
-                />
-            </div>
-
-            <button type="submit">
-                Save Client
-            </button>
-
-        </form>
     );
+
 }

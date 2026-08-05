@@ -1,0 +1,47 @@
+.details{
+
+    flex:1;
+
+    padding:30px;
+
+}
+
+.card{
+
+    width:500px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:10px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+
+}
+
+.card p{
+
+    margin:15px 0;
+
+    font-size:17px;
+
+}
+
+.card button{
+
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}

@@ -1,0 +1,77 @@
+.details{
+
+    flex:1;
+
+    padding:30px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:10px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+
+}
+
+.card h2{
+
+    margin-bottom:20px;
+
+}
+
+.card p{
+
+    margin:10px 0;
+
+}
+
+.card table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+.card table th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:10px;
+
+}
+
+.card table td{
+
+    border:1px solid #ddd;
+
+    padding:10px;
+
+}
+
+.card button{
+
+    margin-top:20px;
+
+    padding:10px 20px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}

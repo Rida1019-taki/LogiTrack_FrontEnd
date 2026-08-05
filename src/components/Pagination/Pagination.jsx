@@ -1,47 +1,37 @@
 import "./Pagination.css";
 
 export default function Pagination({
-                                       currentPage,
+
+                                       page,
+
                                        totalPages,
+
                                        onPageChange
-                                   }) {
 
-    const pages = [];
+                                   }){
 
-    for(let i = 1; i <= totalPages; i++){
-        pages.push(i);
-    }
-
-    return (
+    return(
 
         <div className="pagination">
 
             <button
-                disabled={currentPage === 1}
-                onClick={() => onPageChange(currentPage - 1)}
+                disabled={page===0}
+                onClick={()=>onPageChange(page-1)}
             >
-                Previous
+                Précédent
             </button>
 
-            {
-                pages.map(page => (
+            <span>
 
-                    <button
-                        key={page}
-                        className={page === currentPage ? "active" : ""}
-                        onClick={() => onPageChange(page)}
-                    >
-                        {page}
-                    </button>
+                {page+1} / {totalPages}
 
-                ))
-            }
+            </span>
 
             <button
-                disabled={currentPage === totalPages}
-                onClick={() => onPageChange(currentPage + 1)}
+                disabled={page+1===totalPages}
+                onClick={()=>onPageChange(page+1)}
             >
-                Next
+                Suivant
             </button>
 
         </div>

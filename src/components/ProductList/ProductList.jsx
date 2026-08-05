@@ -1,49 +1,125 @@
 import "./ProductList.css";
+import { Link } from "react-router-dom";
+import productService from "../../services/productService";
 
-export default function ProductList({ products }) {
+export default function ProductList({ products, onEdit, onRefresh }) {
+
+    const role = localStorage.getItem("role");
+
+    const deleteProduct = async (id) => {
+
+        if (!window.confirm("Supprimer ce produit ?")) return;
+
+        try {
+
+            await productService.delete(id);
+
+            onRefresh();
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    };
+
     return (
-        <table className="product-table">
+
+        <table className="table">
 
             <thead>
+
             <tr>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Price</th>
+
+                <th>ID</th>
+
+                <th>Nom</th>
+
+                <th>Catégorie</th>
+
+                <th>Prix</th>
+
                 <th>Stock</th>
+
                 <th>Actions</th>
+
             </tr>
+
             </thead>
 
             <tbody>
 
-            {products.map((product) => (
+            {
 
-                <tr key={product.id}>
+                products.map(product => (
 
-                    <td>{product.name}</td>
+                    <tr key={product.id}>
 
-                    <td>{product.category}</td>
+                        <td>{product.id}</td>
 
-                    <td>{product.price} €</td>
+                        <td>{product.nom}</td>
 
-                    <td>{product.stock}</td>
+                        <td>{product.categorie}</td>
 
-                    <td>
+                        <td>{product.prix} DH</td>
 
-                        <button>View</button>
+                        <td>{product.quantity}</td>
 
-                        <button>Edit</button>
+                        <td>
 
-                        <button>Delete</button>
+                            <Link to={`/products/${product.id}`}>
 
-                    </td>
+                                Voir
 
-                </tr>
+                            </Link>
 
-            ))}
+                            {
+
+                                (role === "ADMIN" || role === "MANAGER") &&
+
+                                <button
+
+                                    onClick={() => onEdit(product)}
+
+                                >
+
+                                    Modifier
+
+                                </button>
+
+                            }
+
+                            {
+
+                                role === "ADMIN" &&
+
+                                <button
+
+                                    className="delete"
+
+                                    onClick={() => deleteProduct(product.id)}
+
+                                >
+
+                                    Supprimer
+
+                                </button>
+
+                            }
+
+                        </td>
+
+                    </tr>
+
+                ))
+
+            }
 
             </tbody>
 
         </table>
+
     );
+
 }

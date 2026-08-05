@@ -1,90 +1,187 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./ProductForm.css";
+import productService from "../../services/productService";
 
-export default function ProductForm({
-                                        initialData = {},
-                                        onSubmit,
-                                    }) {
-    const [product, setProduct] = useState({
-        name: initialData.name || "",
-        category: initialData.category || "",
-        price: initialData.price || "",
-        stock: initialData.stock || "",
-        description: initialData.description || "",
+export default function ProductForm({ product, onClose, onSuccess }) {
+
+    const [formData, setFormData] = useState({
+
+        nom: "",
+
+        categorie: "",
+
+        prix: "",
+
+        quantity: ""
+
     });
 
+    useEffect(() => {
+
+        if (product && product.id) {
+
+            setFormData({
+
+                nom: product.nom,
+
+                categorie: product.categorie,
+
+                prix: product.prix,
+
+                quantity: product.quantity
+
+            });
+
+        }
+
+    }, [product]);
+
     const handleChange = (e) => {
-        setProduct({
-            ...product,
-            [e.target.name]: e.target.value,
+
+        const { name, value } = e.target;
+
+        setFormData({
+
+            ...formData,
+
+            [name]: value
+
         });
+
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
+
         e.preventDefault();
-        onSubmit(product);
+
+        try {
+
+            if (product && product.id) {
+
+                await productService.update(product.id, formData);
+
+            } else {
+
+                await productService.create(formData);
+
+            }
+
+            onSuccess();
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
     };
 
     return (
-        <form className="product-form" onSubmit={handleSubmit}>
 
-            <div className="form-group">
-                <label>Product Name</label>
-                <input
-                    type="text"
-                    name="name"
-                    value={product.name}
-                    onChange={handleChange}
-                    required
-                />
+        <div className="modal">
+
+            <div className="modal-content">
+
+                <h2>
+
+                    {product?.id ? "Modifier Produit" : "Ajouter Produit"}
+
+                </h2>
+
+                <form onSubmit={handleSubmit}>
+
+                    <input
+
+                        type="text"
+
+                        name="nom"
+
+                        placeholder="Nom"
+
+                        value={formData.nom}
+
+                        onChange={handleChange}
+
+                        required
+
+                    />
+
+                    <input
+
+                        type="text"
+
+                        name="categorie"
+
+                        placeholder="Catégorie"
+
+                        value={formData.categorie}
+
+                        onChange={handleChange}
+
+                        required
+
+                    />
+
+                    <input
+
+                        type="number"
+
+                        name="prix"
+
+                        placeholder="Prix"
+
+                        value={formData.prix}
+
+                        onChange={handleChange}
+
+                        required
+
+                    />
+
+                    <input
+
+                        type="number"
+
+                        name="quantity"
+
+                        placeholder="Stock"
+
+                        value={formData.quantity}
+
+                        onChange={handleChange}
+
+                        required
+
+                    />
+
+                    <div className="buttons">
+
+                        <button type="submit">
+
+                            {product?.id ? "Modifier" : "Ajouter"}
+
+                        </button>
+
+                        <button
+
+                            type="button"
+
+                            onClick={onClose}
+
+                        >
+
+                            Annuler
+
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
 
-            <div className="form-group">
-                <label>Category</label>
-                <input
-                    type="text"
-                    name="category"
-                    value={product.category}
-                    onChange={handleChange}
-                    required
-                />
-            </div>
+        </div>
 
-            <div className="form-group">
-                <label>Price (€)</label>
-                <input
-                    type="number"
-                    name="price"
-                    value={product.price}
-                    onChange={handleChange}
-                    required
-                />
-            </div>
-
-            <div className="form-group">
-                <label>Stock</label>
-                <input
-                    type="number"
-                    name="stock"
-                    value={product.stock}
-                    onChange={handleChange}
-                    required
-                />
-            </div>
-
-            <div className="form-group">
-                <label>Description</label>
-                <textarea
-                    name="description"
-                    value={product.description}
-                    onChange={handleChange}
-                />
-            </div>
-
-            <button type="submit">
-                Save Product
-            </button>
-
-        </form>
     );
+
 }
