@@ -1,12 +1,12 @@
 import "./ConfirmDialog.css";
 
 export default function ConfirmDialog({
-                                          message,
-                                          onConfirm,
-                                          onCancel
-                                      }){
+    message,
+    onConfirm,
+    onCancel
+}) {
 
-    return(
+    return (
 
         <div className="dialog-overlay">
 

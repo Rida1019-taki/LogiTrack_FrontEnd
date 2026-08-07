@@ -75,3 +75,46 @@
     cursor:pointer;
 
 }
+
+.actions-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-action {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* زر العرض (Consulter) */
+.btn-view {
+    background-color: #3b82f6;
+    color: white;
+}
+.btn-view:hover {
+    background-color: #2563eb;
+}
+
+/* زر التعديل (Modifier) */
+.btn-edit {
+    background-color: #f59e0b;
+    color: white;
+}
+.btn-edit:hover {
+    background-color: #d97706;
+}
+
+/* زر الحذف (Supprimer) */
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+}
+.btn-delete:hover {
+    background-color: #dc2626;
+}

@@ -1,6 +1,6 @@
 import api from "./api";
 
-const getAll = (page, size) =>
+const getAll = (page = 0, size = 10) =>
     api.get(`/api/commande?page=${page}&size=${size}`);
 
 const getById = (id) =>
@@ -10,38 +10,42 @@ const create = (data) =>
     api.post("/api/commande", data);
 
 const getByStatus = (status) =>
-    api.get(`/api/commande/status/${status}`);
+    api.get(`/api/commande/status/${encodeURIComponent(status)}`);
 
-const getByClient = (id) =>
-    api.get(`/api/commande/client/${id}`);
+const getByClient = (clientId) =>
+    api.get(`/api/commande/client/${clientId}`);
 
 const updateStatus = (id, statut) =>
-    api.put(`/api/commande/${id}/status`, {
-        statut
-    });
+    api.patch(`/api/commande/${id}/statut`, { statut });
 
-const addProduct = (id, produit) =>
-    api.post(`/api/commande/${id}/products`, produit);
+const addProduct = (id, produitData) =>
+    api.post(`/api/commande/${id}/products`, produitData);
+
+const count = () =>
+    api.get("/api/commande/count");
+
+const countByStatus = (status) =>
+    api.get(`/api/commande/count/${encodeURIComponent(status)}`);
+
+const recent = () =>
+    api.get("/api/commande/recent");
 
 const remove = (id) =>
     api.delete(`/api/commande/${id}`);
 
-export default {
-
+const orderService = {
     getAll,
-
     getById,
-
     create,
-
     getByStatus,
-
     getByClient,
-
     updateStatus,
-
     addProduct,
-
+    count,
+    countByStatus,
+    recent,
+    remove,
     delete: remove
-
 };
+
+export default orderService;

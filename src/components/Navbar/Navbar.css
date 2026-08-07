@@ -1,33 +1,48 @@
-.navbar{
-
-    height:70px;
-
-    background:#2563eb;
-
-    color:white;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:0 25px;
-
+.navbar {
+  height: 60px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-family: system-ui, -apple-system, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.navbar-user{
-
-    display:flex;
-
-    flex-direction:column;
-
-    text-align:right;
-
+.navbar h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2563eb; 
+  letter-spacing: -0.5px;
 }
 
-.navbar-user small{
+.navbar-user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
 
-    opacity:.8;
+.navbar-user span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.2;
+}
 
+.navbar-user small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid #e2e8f0;
 }

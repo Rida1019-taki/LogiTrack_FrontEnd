@@ -1,0 +1,94 @@
+.order-form{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order-form h2{
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label{
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input,
+.form-group select{
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    transition: .25s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.actions button{
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.actions button[type="submit"]{
+    background: #2563eb;
+    color: white;
+}
+
+.actions button[type="submit"]:hover{
+    background: #1d4ed8;
+}
+
+.cancel-btn{
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.cancel-btn:hover{
+    background: #d1d5db;
+}
+
+@media(max-width:768px){
+
+    .order-form{
+        gap:15px;
+    }
+
+    .actions{
+        flex-direction: column;
+    }
+
+    .actions button{
+        width:100%;
+    }
+
+}

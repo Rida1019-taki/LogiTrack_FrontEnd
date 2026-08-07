@@ -2,17 +2,27 @@ import "./SearchBar.css";
 
 export default function SearchBar({
 
-                                      value,
+    value,
 
-                                      onChange,
+    onChange,
 
-                                      onSearch,
+    onSearch,
 
-                                      placeholder="Rechercher..."
+    placeholder = "Rechercher..."
 
-                                  }){
+}) {
 
-    return(
+    const handleKeyDown = (e) => {
+
+        if (e.key === "Enter") {
+
+            onSearch();
+
+        }
+
+    };
+
+    return (
 
         <div className="search-bar">
 
@@ -20,7 +30,8 @@ export default function SearchBar({
                 type="text"
                 placeholder={placeholder}
                 value={value}
-                onChange={(e)=>onChange(e.target.value)}
+                onChange={(e) => onChange(e.target.value)}
+                onKeyDown={handleKeyDown}
             />
 
             <button onClick={onSearch}>

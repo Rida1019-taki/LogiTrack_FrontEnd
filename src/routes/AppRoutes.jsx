@@ -1,5 +1,4 @@
-import { Routes, Route } from "react-router-dom";
-
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 
@@ -13,8 +12,10 @@ import ProductDetails from "../pages/ProductDetails/ProductDetails";
 
 import Orders from "../pages/Orders/Orders";
 import OrderDetails from "../pages/OrderDetails/OrderDetails";
+import OrderForm from "../components/OrderForm/OrderForm";
 
 import Profile from "../pages/Profile/Profile";
+import Users from "../pages/Users/Users"; // 👈 استيراد صفحة Users
 
 import AccessDenied from "../pages/AccessDenied/AccessDenied";
 import NotFound from "../pages/NotFound/NotFound";
@@ -25,12 +26,10 @@ import RoleGuard from "../components/ProtectedRoute/RoleGuard";
 export default function AppRoutes() {
     return (
         <Routes>
-
-            {/* Public */}
-            <Route path="/" element={<Login />} />
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Dashboard */}
             <Route
                 path="/dashboard"
                 element={
@@ -42,7 +41,6 @@ export default function AppRoutes() {
                 }
             />
 
-            {/* Clients */}
             <Route
                 path="/clients"
                 element={
@@ -53,7 +51,6 @@ export default function AppRoutes() {
                     </ProtectedRoute>
                 }
             />
-
             <Route
                 path="/clients/:id"
                 element={
@@ -65,7 +62,6 @@ export default function AppRoutes() {
                 }
             />
 
-            {/* Products */}
             <Route
                 path="/products"
                 element={
@@ -76,7 +72,6 @@ export default function AppRoutes() {
                     </ProtectedRoute>
                 }
             />
-
             <Route
                 path="/products/:id"
                 element={
@@ -88,13 +83,23 @@ export default function AppRoutes() {
                 }
             />
 
-            {/* Orders */}
             <Route
                 path="/orders"
                 element={
                     <ProtectedRoute>
                         <RoleGuard roles={["ADMIN", "MANAGER", "AGENT"]}>
                             <Orders />
+                        </RoleGuard>
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/orders/new"
+                element={
+                    <ProtectedRoute>
+                        <RoleGuard roles={["ADMIN", "MANAGER", "AGENT"]}>
+                            <OrderForm />
                         </RoleGuard>
                     </ProtectedRoute>
                 }
@@ -111,7 +116,6 @@ export default function AppRoutes() {
                 }
             />
 
-            {/* Profile */}
             <Route
                 path="/profile"
                 element={
@@ -123,28 +127,19 @@ export default function AppRoutes() {
                 }
             />
 
-            {/* Users : ADMIN فقط */}
             <Route
                 path="/users"
                 element={
                     <ProtectedRoute>
                         <RoleGuard roles={["ADMIN"]}>
-                            <div>Users Page</div>
+                            <Users />
                         </RoleGuard>
                     </ProtectedRoute>
                 }
             />
 
-            <Route
-                path="/access-denied"
-                element={<AccessDenied />}
-            />
-
-            <Route
-                path="*"
-                element={<NotFound />}
-            />
-
+            <Route path="/access-denied" element={<AccessDenied />} />
+            <Route path="*" element={<NotFound />} />
         </Routes>
     );
 }

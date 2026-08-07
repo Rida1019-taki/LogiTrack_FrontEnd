@@ -1,67 +1,113 @@
-.table{
-
-    width:100%;
-
-    border-collapse:collapse;
-
-    background:white;
-
-    margin-top:20px;
-
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
 }
 
-.table th{
-
-    background:#2563eb;
-
-    color:white;
-
-    padding:12px;
-
+.client-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #334155;
 }
 
-.table td{
-
-    padding:12px;
-
-    border-bottom:1px solid #ddd;
-
+.client-table thead {
+  background-color: #f8fafc;
+  border-bottom: 2px solid #e2e8f0;
 }
 
-.table tr:hover{
-
-    background:#f7f7f7;
-
+.client-table th {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
 }
 
-.table a{
-
-    text-decoration:none;
-
-    margin-right:10px;
-
-    color:#2563eb;
-
+.client-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
 }
 
-.table button{
-
-    padding:6px 12px;
-
-    border:none;
-
-    border-radius:5px;
-
-    cursor:pointer;
-
-    margin-right:8px;
-
+.client-table tbody tr {
+  transition: background-color 0.15s ease;
 }
 
-.delete{
+.client-table tbody tr:hover {
+  background-color: #f8fafc;
+}
 
-    background:#ef4444;
+.client-table tbody tr:last-child td {
+  border-bottom: none;
+}
 
-    color:white;
+.client-table td.empty {
+  text-align: center;
+  padding: 24px;
+  color: #94a3b8;
+  font-style: italic;
+}
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-view,
+.btn-edit,
+.btn-delete {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-view {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.btn-view:hover {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-edit {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.btn-edit:hover {
+  background-color: #bae6fd;
+  color: #075985;
+}
+
+.btn-delete {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-delete:hover {
+  background-color: #fecaca;
+  color: #b91c1c;
+}
+
+.btn-view:active,
+.btn-edit:active,
+.btn-delete:active {
+  transform: scale(0.96);
 }

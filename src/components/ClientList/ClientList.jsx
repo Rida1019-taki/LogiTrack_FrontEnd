@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import clientService from "../../services/clientService";
 import "./ClientList.css";
 
-export default function ClientList({ clients, onEdit, onRefresh }) {
+export default function ClientList({ clients = [], onEdit, onRefresh }) {
 
     const role = localStorage.getItem("role");
 
@@ -18,7 +18,7 @@ export default function ClientList({ clients, onEdit, onRefresh }) {
 
         } catch (error) {
 
-            console.log(error);
+            console.error(error);
 
         }
 
@@ -26,77 +26,97 @@ export default function ClientList({ clients, onEdit, onRefresh }) {
 
     return (
 
-        <table className="table">
+        <div className="table-container">
 
-            <thead>
+            <table className="client-table">
 
-            <tr>
+                <thead>
 
-                <th>ID</th>
-                <th>Nom</th>
-                <th>Email</th>
-                <th>Téléphone</th>
-                <th>Ville</th>
-                <th>Actions</th>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Ville</th>
+                        <th>Actions</th>
+                    </tr>
 
-            </tr>
+                </thead>
 
-            </thead>
+                <tbody>
 
-            <tbody>
+                    {clients.length > 0 ? (
 
-            {clients.map(client => (
+                        clients.map((client) => (
 
-                <tr key={client.id}>
+                            <tr key={client.id}>
 
-                    <td>{client.id}</td>
+                                <td>{client.id}</td>
 
-                    <td>{client.nom}</td>
+                                <td>{client.nom}</td>
 
-                    <td>{client.email}</td>
+                                <td>{client.email}</td>
 
-                    <td>{client.telefone}</td>
+                                <td>{client.telefone}</td>
 
-                    <td>{client.ville}</td>
+                                <td>{client.ville}</td>
 
-                    <td>
+                                <td className="actions">
 
-                        <Link to={`/clients/${client.id}`}>
+                                    <Link
+                                        to={`/clients/${client.id}`}
+                                        className="btn-view"
+                                    >
+                                        Voir
+                                    </Link>
 
-                            Voir
+                                    {(role === "ADMIN" || role === "MANAGER") && (
 
-                        </Link>
+                                        <button
+                                            className="btn-edit"
+                                            onClick={() => onEdit(client)}
+                                        >
+                                            Modifier
+                                        </button>
 
-                        {(role === "ADMIN" || role === "MANAGER") && (
+                                    )}
 
-                            <button
-                                onClick={() => onEdit(client)}
-                            >
-                                Modifier
-                            </button>
+                                    {role === "ADMIN" && (
 
-                        )}
+                                        <button
+                                            className="btn-delete"
+                                            onClick={() => deleteClient(client.id)}
+                                        >
+                                            Supprimer
+                                        </button>
 
-                        {role === "ADMIN" && (
+                                    )}
 
-                            <button
-                                className="delete"
-                                onClick={() => deleteClient(client.id)}
-                            >
-                                Supprimer
-                            </button>
+                                </td>
 
-                        )}
+                            </tr>
 
-                    </td>
+                        ))
 
-                </tr>
+                    ) : (
 
-            ))}
+                        <tr>
 
-            </tbody>
+                            <td colSpan="6" className="empty">
 
-        </table>
+                                Aucun client trouvé.
+
+                            </td>
+
+                        </tr>
+
+                    )}
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     );
 

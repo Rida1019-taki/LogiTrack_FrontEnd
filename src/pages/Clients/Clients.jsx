@@ -13,101 +13,89 @@ import clientService from "../../services/clientService";
 
 export default function Clients() {
 
-    const [clients,setClients]=useState([]);
+    const [clients, setClients] = useState([]);
+    const [page, setPage] = useState(0);
+    const [size, setSize] = useState(5);
+    const [totalPages, setTotalPages] = useState(0);
+    const [search, setSearch] = useState("");
+    const [client, setClient] = useState(null);
 
-    const [page,setPage]=useState(0);
-
-    const [size,setSize]=useState(5);
-
-    const [totalPages,setTotalPages]=useState(0);
-
-    const [search,setSearch]=useState("");
-
-    const [client,setClient]=useState(null);
-
-    const loadClients=async()=>{
-
-        const response=await clientService.getAll(page,size);
-
-        setClients(response.data.content);
-
-        setTotalPages(response.data.totalPages);
-
+    const loadClients = async () => {
+        try {
+            const response = await clientService.getAll(page, size);
+            setClients(response.data.content);
+            setTotalPages(response.data.totalPages);
+        } catch (error) {
+            console.error(error);
+        }
     };
 
-    useEffect(()=>{
-
+    useEffect(() => {
         loadClients();
+    }, [page, size]);
 
-    },[page,size]);
-
-    const handleSearch=async()=>{
-
-        if(search===""){
-
+    const handleSearch = async () => {
+        if (search === "") {
             loadClients();
-
             return;
-
         }
+        try {
+            const response = await clientService.search(search);
+            setClients(response.data);
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
-        const response=await clientService.search(search);
-
-        setClients(response.data);
-
-    }
-
-    return(
-
+    return (
         <>
-            <Navbar/>
+            <Navbar />
 
             <div className="layout">
-
-                <Sidebar/>
+                <Sidebar />
 
                 <main className="content">
+                    <div className="page">
+                        <div className="top">
+                            <SearchBar
+                                value={search}
+                                onChange={setSearch}
+                                onSearch={handleSearch}
+                            />
 
-                    <div className="top">
+                            <button className="btn-add" onClick={() => setClient({})}>
+                                <span className="plus-icon">+</span> Ajouter
+                            </button>
+                        </div>
 
-                        <SearchBar
-                            value={search}
-                            onChange={setSearch}
-                            onSearch={handleSearch}
+                        <ClientList
+                            clients={clients}
+                            onRefresh={loadClients}
+                            onEdit={setClient}
                         />
 
-                        <button
-                            onClick={()=>setClient({})}
-                        >
-                            Ajouter
-                        </button>
+                        <Pagination
+                            page={page}
+                            totalPages={totalPages}
+                            onPageChange={setPage}
+                        />
+
+                        {client !== null && (
+                            <div className="modal-overlay">
+                                <div className="modal">
+                                    <ClientForm
+                                        client={client}
+                                        onClose={() => setClient(null)}
+                                        onSuccess={() => {
+                                            setClient(null);  
+                                            loadClients();    
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        )}
 
                     </div>
-
-                    <ClientList
-                        clients={clients}
-                        onRefresh={loadClients}
-                        onEdit={setClient}
-                    />
-
-                    <Pagination
-                        page={page}
-                        totalPages={totalPages}
-                        onPageChange={setPage}
-                    />
-
-                    {client!==null&&(
-
-                        <ClientForm
-                            client={client}
-                            onClose={()=>setClient(null)}
-                            onSuccess={()=>{
-                                setClient(null);
-                                loadClients();
-                            }}
-                        />
-
-                    )}
 
                 </main>
 

@@ -1,37 +1,36 @@
-.pagination{
-
-    margin-top:20px;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    gap:20px;
-
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
-.pagination button{
-
-    padding:10px 20px;
-
-    border:none;
-
-    background:#2563eb;
-
-    color:white;
-
-    border-radius:5px;
-
-    cursor:pointer;
-
+.pagination button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  background-color: #cbd5e1; 
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.pagination button:disabled{
+.pagination button:hover:not(:disabled) {
+  background-color: #94a3b8;
+  color: #ffffff;
+}
 
-    background:#ccc;
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-    cursor:not-allowed;
-
+.pagination span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
 }

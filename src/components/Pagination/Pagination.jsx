@@ -2,34 +2,34 @@ import "./Pagination.css";
 
 export default function Pagination({
 
-                                       page,
+    page,
 
-                                       totalPages,
+    totalPages,
 
-                                       onPageChange
+    onPageChange
 
-                                   }){
+}) {
 
-    return(
+    return (
 
         <div className="pagination">
 
             <button
-                disabled={page===0}
-                onClick={()=>onPageChange(page-1)}
+                disabled={page === 0}
+                onClick={() => onPageChange(page - 1)}
             >
                 Précédent
             </button>
 
             <span>
 
-                {page+1} / {totalPages}
+                {page + 1} / {totalPages}
 
             </span>
 
             <button
-                disabled={page+1===totalPages}
-                onClick={()=>onPageChange(page+1)}
+                disabled={page + 1 === totalPages}
+                onClick={() => onPageChange(page + 1)}
             >
                 Suivant
             </button>

@@ -1,6 +1,6 @@
 import api from "./api";
 
-const getAll = (page, size) =>
+const getAll = (page = 0, size = 10) =>
     api.get(`/api/products?page=${page}&size=${size}`);
 
 const getById = (id) =>
@@ -9,11 +9,20 @@ const getById = (id) =>
 const getByCategory = (category) =>
     api.get(`/api/products/category/${category}`);
 
-const getByPrice = (prix) =>
+const getByPriceLessThan = (prix) =>
     api.get(`/api/products/prix/${prix}`);
 
-const getLowStock = (quantity) =>
+const getByPriceExact = (prix) =>
+    api.get(`/api/products/prix/exact/${Number(prix)}`);
+
+const getLowStock = (quantity = 5) =>
     api.get(`/api/products/low-stock?quantity=${quantity}`);
+
+const count = () =>
+    api.get("/api/products/count");
+
+const topProduct = () =>
+    api.get("/api/products/top-product");
 
 const create = (data) =>
     api.post("/api/products", data);
@@ -24,22 +33,20 @@ const update = (id, data) =>
 const remove = (id) =>
     api.delete(`/api/products/${id}`);
 
-export default {
-
+const productService = {
     getAll,
-
     getById,
-
     getByCategory,
-
-    getByPrice,
-
+    getByPrice: getByPriceLessThan,      
+    getByMaxPrice: getByPriceLessThan,   
+    getByPriceExact,                     
     getLowStock,
-
+    count,
+    topProduct,
     create,
-
     update,
-
+    remove,
     delete: remove
-
 };
+
+export default productService;

@@ -13,7 +13,7 @@ const getDashboard = async () => {
         delivered,
         lowStock,
         topProduct,
-        recent
+        recentOrders
     ] = await Promise.all([
 
         clientService.count(),
@@ -28,7 +28,7 @@ const getDashboard = async () => {
 
         orderService.countByStatus("LIVREE"),
 
-        productService.lowStock(),
+        productService.getLowStock(5),
 
         productService.topProduct(),
 
@@ -54,12 +54,12 @@ const getDashboard = async () => {
 
         topProduct: topProduct.data,
 
-        recentOrders: recent.data,
+        recentOrders: recentOrders.data
 
     };
 
 };
 
 export default {
-    getDashboard,
+    getDashboard
 };

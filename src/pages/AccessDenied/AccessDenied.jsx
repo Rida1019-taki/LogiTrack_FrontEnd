@@ -1,23 +1,23 @@
-import { Link } from "react-router-dom";
+    import { Link } from "react-router-dom";
 
-export default function AccessDenied() {
+    export default function AccessDenied() {
 
-    return (
+        return (
 
-        <div className="center">
+            <div className="center">
 
-            <h1>403</h1>
+                <h1>403</h1>
 
-            <h2>Accès refusé</h2>
+                <h2>Accès refusé</h2>
 
-            <Link to="/dashboard">
+                <Link to="/dashboard">
 
-                Retour au Dashboard
+                    Retour au Dashboard
 
-            </Link>
+                </Link>
 
-        </div>
+            </div>
 
-    );
+        );
 
-}
+    }

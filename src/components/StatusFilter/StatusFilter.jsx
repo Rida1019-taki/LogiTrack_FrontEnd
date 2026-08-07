@@ -1,10 +1,10 @@
 import "./StatusFilter.css";
 
 export default function StatusFilter({
-                                         value,
-                                         onChange,
-                                         onFilter
-                                     }) {
+    value,
+    onChange,
+    onFilter
+}) {
 
     return (
 

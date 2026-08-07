@@ -1,6 +1,6 @@
 import api from "./api";
 
-const getAll = (page, size) =>
+const getAll = (page = 0, size = 10) =>
     api.get(`/api/clients?page=${page}&size=${size}`);
 
 const search = (nom) =>
@@ -15,6 +15,9 @@ const create = (data) =>
 const update = (id, data) =>
     api.put(`/api/clients/${id}`, data);
 
+const count = () =>
+    api.get("/api/clients/count");
+
 const remove = (id) =>
     api.delete(`/api/clients/${id}`);
 
@@ -24,5 +27,6 @@ export default {
     getById,
     create,
     update,
+    count,
     delete: remove
 };
