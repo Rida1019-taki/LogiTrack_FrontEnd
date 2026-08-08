@@ -101,7 +101,6 @@ export default function Register() {
                     onChange={handleChange}
                 >
 
-                    <option value="ADMIN">ADMIN</option>
                     <option value="MANAGER">MANAGER</option>
                     <option value="AGENT">AGENT</option>
 

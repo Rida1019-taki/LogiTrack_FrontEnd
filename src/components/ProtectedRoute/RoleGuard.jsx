@@ -1,12 +1,14 @@
 import { Navigate } from "react-router-dom";
-import AccessDenied from "../../pages/AccessDenied/AccessDenied";
 
 export default function RoleGuard({ children, roles }) {
+    const userRole = localStorage.getItem("role");
 
-    const role = localStorage.getItem("role");
+    if (!userRole) {
+        return <Navigate to="/login" replace />;
+    }
 
-    if (!roles.includes(role)) {
-        return <AccessDenied />;
+    if (!roles.includes(userRole)) {
+        return <Navigate to="/access-denied" replace />;
     }
 
     return children;

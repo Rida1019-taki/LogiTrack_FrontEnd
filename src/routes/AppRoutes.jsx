@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
-
 import Dashboard from "../pages/Dashboard/Dashboard";
 
 import Clients from "../pages/Clients/Clients";
@@ -15,7 +15,7 @@ import OrderDetails from "../pages/OrderDetails/OrderDetails";
 import OrderForm from "../components/OrderForm/OrderForm";
 
 import Profile from "../pages/Profile/Profile";
-import Users from "../pages/Users/Users"; // 👈 استيراد صفحة Users
+import Users from "../pages/Users/Users";
 
 import AccessDenied from "../pages/AccessDenied/AccessDenied";
 import NotFound from "../pages/NotFound/NotFound";
@@ -26,9 +26,21 @@ import RoleGuard from "../components/ProtectedRoute/RoleGuard";
 export default function AppRoutes() {
     return (
         <Routes>
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+
+            <Route
+                path="/"
+                element={<Navigate to="/dashboard" replace />}
+            />
+
+            <Route
+                path="/login"
+                element={<Login />}
+            />
+
+            <Route
+                path="/register"
+                element={<Register />}
+            />
 
             <Route
                 path="/dashboard"
@@ -51,6 +63,7 @@ export default function AppRoutes() {
                     </ProtectedRoute>
                 }
             />
+
             <Route
                 path="/clients/:id"
                 element={
@@ -72,6 +85,7 @@ export default function AppRoutes() {
                     </ProtectedRoute>
                 }
             />
+
             <Route
                 path="/products/:id"
                 element={
@@ -98,7 +112,7 @@ export default function AppRoutes() {
                 path="/orders/new"
                 element={
                     <ProtectedRoute>
-                        <RoleGuard roles={["ADMIN", "MANAGER", "AGENT"]}>
+                        <RoleGuard roles={["ADMIN", "MANAGER"]}>
                             <OrderForm />
                         </RoleGuard>
                     </ProtectedRoute>
@@ -138,8 +152,16 @@ export default function AppRoutes() {
                 }
             />
 
-            <Route path="/access-denied" element={<AccessDenied />} />
-            <Route path="*" element={<NotFound />} />
+            <Route
+                path="/access-denied"
+                element={<AccessDenied />}
+            />
+
+            <Route
+                path="*"
+                element={<NotFound />}
+            />
+
         </Routes>
     );
 }

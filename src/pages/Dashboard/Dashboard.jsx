@@ -57,9 +57,9 @@ export default function Dashboard() {
 
                     <div className="dashboard-cards">
 
-                        {(userRole?.includes("ADMIN") || userRole?.includes("MANAGER")) && (
+                        {/* {(userRole?.includes("ADMIN") || userRole?.includes("MANAGER")) && (
                             <DashboardCard title="Clients" value={dashboard.clients ?? 0} />
-                        )}
+                        )} */}
 
                         <DashboardCard title="Produits" value={dashboard.products ?? 0} />
                         <DashboardCard title="Commandes Total" value={dashboard.orders ?? 0} />
@@ -113,8 +113,7 @@ export default function Dashboard() {
                         </div>
                     </div>
 
-                    {/* Dernières commandes */}
-                    <div className="dashboard-section full-width">
+                        <div className="dashboard-section full-width">
                         <h2>Dernières commandes récentes</h2>
                         {dashboard.recentOrders && dashboard.recentOrders.length > 0 ? (
                             <table className="dashboard-table">
