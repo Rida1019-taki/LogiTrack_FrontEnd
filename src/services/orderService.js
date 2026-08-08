@@ -1,7 +1,10 @@
 import api from "./api";
 
-const getAll = (page = 0, size = 10) =>
-    api.get(`/api/commande?page=${page}&size=${size}`);
+const getAll = (page = 0, size = 5, sortOrder = "desc") => {
+    return api.get(
+        `/api/commande?page=${page}&size=${size}&sort=dateCommande,${sortOrder}`
+    );
+};
 
 const getById = (id) =>
     api.get(`/api/commande/${id}`);

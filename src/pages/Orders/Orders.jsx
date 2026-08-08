@@ -14,27 +14,30 @@ export default function Orders() {
 
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
-
+    const [page, setPage] = useState(0);
+    const [size] = useState(5);
+    const [totalPages, setTotalPages] = useState(0);
+    const [sortOrder, setSortOrder] = useState("asc");
     const [orderToDelete, setOrderToDelete] = useState(null);
 
     const role = localStorage.getItem("role");
 
-   
     useEffect(() => {
         fetchOrders();
-    }, []);
+    }, [page, size, sortOrder]);
 
     const fetchOrders = async () => {
         try {
             setLoading(true);
 
-            const response = await orderService.getAll();
-
-            setOrders(
-                response.data.content ||
-                response.data ||
-                []
+            const response = await orderService.getAll(
+                page,
+                size,
+                sortOrder
             );
+
+            setOrders(response.data.content || []);
+            setTotalPages(response.data.totalPages || 0);
 
         } catch (error) {
             console.error(
@@ -46,26 +49,22 @@ export default function Orders() {
         }
     };
 
-  
     const getOrderId = (order) => {
         return order.idCommande || order.id;
     };
 
-    
     const getClientName = (order) => {
         if (order.clientNom) {
             return order.clientNom;
         }
 
         if (order.client) {
-            return `${order.client.nom || ""} ${order.client.prenom || ""
-                }`.trim();
+            return `${order.client.nom || ""} ${order.client.prenom || ""}`.trim();
         }
 
         return "N/A";
     };
 
-    
     const handleStatusChange = async (order, newStatus) => {
         const targetId = getOrderId(order);
 
@@ -82,24 +81,22 @@ export default function Orders() {
                     getOrderId(o) === targetId
                         ? {
                             ...o,
-                            statut: newStatus,
+                            statut: newStatus
                         }
                         : o
                 )
             );
+
         } catch (error) {
             console.error(
                 "Erreur de mise à jour du statut:",
                 error
             );
 
-            alert(
-                "Impossible de modifier le statut."
-            );
+            alert("Impossible de modifier le statut.");
         }
     };
 
-    
     const handleDelete = (order) => {
         const targetId = getOrderId(order);
 
@@ -107,18 +104,15 @@ export default function Orders() {
 
         setOrderToDelete({
             order,
-            id: targetId,
+            id: targetId
         });
     };
 
-   
     const confirmDelete = async () => {
         if (!orderToDelete) return;
 
         try {
-            await orderService.remove(
-                orderToDelete.id
-            );
+            await orderService.remove(orderToDelete.id);
 
             await fetchOrders();
 
@@ -128,25 +122,26 @@ export default function Orders() {
                 error
             );
 
-            alert(
-                "Impossible de supprimer la commande."
-            );
+            alert("Impossible de supprimer la commande.");
+
         } finally {
             setOrderToDelete(null);
         }
     };
 
-    
     const cancelDelete = () => {
         setOrderToDelete(null);
     };
 
-    
+    const handleSortChange = (e) => {
+        setSortOrder(e.target.value);
+        setPage(0);
+    };
+
     if (loading) {
         return <Loader />;
     }
 
-   
     return (
         <>
             <Navbar />
@@ -156,22 +151,39 @@ export default function Orders() {
 
                 <main className="content">
 
-                    {/* Header */}
                     <div className="top">
 
                         <h2>
                             Gestion des Commandes
                         </h2>
 
-                        {role === "ADMIN" && (
-                            <button
-                                onClick={() =>
-                                    navigate("/orders/new")
-                                }
+                        <div className="order-actions">
+
+                            <select
+                                className="sort-select"
+                                value={sortOrder}
+                                onChange={handleSortChange}
                             >
-                                + Nouvelle Commande
-                            </button>
-                        )}
+                                <option value="asc">
+                                    Date : plus ancienne
+                                </option>
+
+                                <option value="desc">
+                                    Date : plus récente
+                                </option>
+                            </select>
+
+                            {role === "ADMIN" && (
+                                <button
+                                    onClick={() =>
+                                        navigate("/orders/new")
+                                    }
+                                >
+                                    + Nouvelle Commande
+                                </button>
+                            )}
+
+                        </div>
 
                     </div>
 
@@ -197,7 +209,7 @@ export default function Orders() {
                                         <td
                                             colSpan="5"
                                             style={{
-                                                textAlign: "center",
+                                                textAlign: "center"
                                             }}
                                         >
                                             Aucune commande trouvée
@@ -206,115 +218,101 @@ export default function Orders() {
 
                                 ) : (
 
-                                    orders.map(
-                                        (order, index) => {
+                                    orders.map((order, index) => {
 
-                                            const orderId =
-                                                getOrderId(
-                                                    order
-                                                );
+                                        const orderId =
+                                            getOrderId(order);
 
-                                            return (
-                                                <tr
-                                                    key={
-                                                        orderId ||
-                                                        index
-                                                    }
-                                                >
+                                        return (
+                                            <tr
+                                                key={
+                                                    orderId || index
+                                                }
+                                            >
 
-                                                    <td>
-                                                        #{orderId}
-                                                    </td>
+                                                <td>
+                                                    #{orderId}
+                                                </td>
 
-                                                    <td>
-                                                        {getClientName(
-                                                            order
-                                                        )}
-                                                    </td>
+                                                <td>
+                                                    {getClientName(order)}
+                                                </td>
 
-                                                    <td>
+                                                <td>
 
-                                                        <select
-                                                            className="status-select"
-                                                            value={
-                                                                order.statut ||
-                                                                "EN_ATTENTE"
-                                                            }
-                                                            onChange={(
-                                                                e
-                                                            ) =>
-                                                                handleStatusChange(
-                                                                    order,
-                                                                    e
-                                                                        .target
-                                                                        .value
-                                                                )
-                                                            }
-                                                        >
+                                                    <select
+                                                        className="status-select"
+                                                        value={
+                                                            order.statut ||
+                                                            "EN_ATTENTE"
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleStatusChange(
+                                                                order,
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    >
 
-                                                            <option value="EN_ATTENTE">
-                                                                EN_ATTENTE
-                                                            </option>
+                                                        <option value="EN_ATTENTE">
+                                                            EN_ATTENTE
+                                                        </option>
 
-                                                            <option value="EXPEDIEE">
-                                                                EXPEDIEE
-                                                            </option>
+                                                        <option value="EXPEDIEE">
+                                                            EXPEDIEE
+                                                        </option>
 
-                                                            <option value="LIVREE">
-                                                                LIVREE
-                                                            </option>
+                                                        <option value="LIVREE">
+                                                            LIVREE
+                                                        </option>
 
-                                                            <option value="ANNULEE">
-                                                                ANNULEE
-                                                            </option>
+                                                        <option value="ANNULEE">
+                                                            ANNULEE
+                                                        </option>
 
-                                                        </select>
+                                                    </select>
 
-                                                    </td>
+                                                </td>
 
-                                                    <td>
+                                                <td>
+                                                    {order.dateCommande
+                                                        ? new Date(
+                                                            order.dateCommande
+                                                        ).toLocaleDateString()
+                                                        : "N/A"}
+                                                </td>
 
-                                                        {order.dateCommande
-                                                            ? new Date(
-                                                                order.dateCommande
-                                                            ).toLocaleDateString()
-                                                            : "N/A"}
+                                                <td className="actions-cell">
 
-                                                    </td>
+                                                    <button
+                                                        className="btn-action btn-view"
+                                                        onClick={() =>
+                                                            navigate(
+                                                                `/orders/${orderId}`
+                                                            )
+                                                        }
+                                                    >
+                                                        Voir
+                                                    </button>
 
-                                                    <td className="actions-cell">
-
+                                                    {role === "ADMIN" && (
                                                         <button
-                                                            className="btn-action btn-view"
+                                                            className="btn-action btn-delete"
                                                             onClick={() =>
-                                                                navigate(
-                                                                    `/orders/${orderId}`
+                                                                handleDelete(
+                                                                    order
                                                                 )
                                                             }
                                                         >
-                                                            Voir
+                                                            Supprimer
                                                         </button>
+                                                    )}
 
-                                                        {role ===
-                                                            "ADMIN" && (
-                                                                <button
-                                                                    className="btn-action btn-delete"
-                                                                    onClick={() =>
-                                                                        handleDelete(
-                                                                            order
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    Supprimer
-                                                                </button>
-                                                            )}
+                                                </td>
 
-                                                    </td>
-
-                                                </tr>
-                                            );
-                                        }
-                                    )
+                                            </tr>
+                                        );
+                                    })
 
                                 )}
 
@@ -324,10 +322,36 @@ export default function Orders() {
 
                     </div>
 
+                    {totalPages > 0 && (
+                        <div className="pagination">
+
+                            <button
+                                disabled={page === 0}
+                                onClick={() =>
+                                    setPage(page - 1)
+                                }
+                            >
+                                Précédent
+                            </button>
+
+                            <span>
+                                Page {page + 1} / {totalPages}
+                            </span>
+
+                            <button
+                                disabled={page >= totalPages - 1}
+                                onClick={() =>
+                                    setPage(page + 1)
+                                }
+                            >
+                                Suivant
+                            </button>
+
+                        </div>
+                    )}
+
                 </main>
             </div>
-
-
 
             {orderToDelete && (
                 <ConfirmDialog

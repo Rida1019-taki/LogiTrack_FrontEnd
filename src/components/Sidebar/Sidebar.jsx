@@ -13,6 +13,8 @@ export default function Sidebar() {
 
     return (
         <aside className="sidebar">
+
+            
             <NavLink to="/dashboard">
                 Dashboard
             </NavLink>
@@ -39,9 +41,20 @@ export default function Sidebar() {
                 Profile
             </NavLink>
 
-            <button onClick={logout}>
+            {
+                userRole === "ADMIN" &&
+            <a
+                href="http://localhost:8080/swagger-ui/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Swagger API
+            </a>
+            }
+                <button onClick={logout}>
                 Déconnexion
             </button>
+
         </aside>
     );
 }
