@@ -1,66 +1,61 @@
 import "./Login.css";
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import authService from "../../services/authService";
-import { toast } from "react-toastify";
+
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+const schema = yup.object({
+    email: yup
+        .string()
+        .email("Email invalide")
+        .required("L'email est obligatoire"),
+
+    password: yup
+        .string()
+        .min(4, "Le mot de passe doit contenir au moins 8 caractères")
+        .required("Le mot de passe est obligatoire")
+});
 
 export default function Login() {
 
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        email: "",
-        password: ""
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(schema)
     });
 
-    const [loading, setLoading] = useState(false);
+    const onSubmit = (data) => {
 
-    const handleChange = (e) => {
+        authService.login(data)
 
-        const { name, value } = e.target;
+            .then((response) => {
 
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+                const data = response.data;
 
-    };
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("userId", data.userId);
+                localStorage.setItem("nom", data.nom);
+                localStorage.setItem("prenom", data.prenom);
+                localStorage.setItem("email", data.email);
+                localStorage.setItem("role", data.role);
 
-    const handleSubmit = async (e) => {
+                navigate("/dashboard");
 
-        e.preventDefault();
+            })
 
-        try {
+            .catch((error) => {
 
-            setLoading(true);
+                console.log(error);
 
-            const response = await authService.login(formData);
+                alert("Email ou mot de passe incorrect");
 
-            const data = response.data;
-
-            localStorage.setItem("token", data.token);
-            localStorage.setItem("userId", data.userId);
-            localStorage.setItem("nom", data.nom);
-            localStorage.setItem("prenom", data.prenom);
-            localStorage.setItem("email", data.email);
-            localStorage.setItem("role", data.role);
-
-            toast.success("Connexion réussie");
-
-            navigate("/dashboard");
-
-        } catch (error) {
-
-            toast.error(
-                error.response?.data?.message || "Email ou mot de passe incorrect"
-            );
-
-        } finally {
-
-            setLoading(false);
-
-        }
-
+            });
     };
 
     return (
@@ -69,50 +64,45 @@ export default function Login() {
 
             <form
                 className="login-form"
-                onSubmit={handleSubmit}
+                onSubmit={handleSubmit(onSubmit)}
             >
 
                 <h2>Connexion</h2>
 
                 <input
                     type="email"
-                    name="email"
                     placeholder="Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
+                    {...register("email")}
                 />
+
+                {errors.email && (
+                    <p>{errors.email.message}</p>
+                )}
 
                 <input
                     type="password"
-                    name="password"
                     placeholder="Mot de passe"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
+                    {...register("password")}
                 />
 
-                <button
-                    type="submit"
-                    disabled={loading}
-                >
-                    {loading ? "Connexion..." : "Se connecter"}
+                {errors.password && (
+                    <p>{errors.password.message}</p>
+                )}
+
+                <button type="submit">
+                    Se connecter
                 </button>
 
                 <p>
-
                     Vous n'avez pas de compte ?
 
                     <Link to="/register">
                         S'inscrire
                     </Link>
-
                 </p>
 
             </form>
 
         </div>
-
     );
-
 }

@@ -1,60 +1,73 @@
 import "./Register.css";
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import authService from "../../services/authService";
-import { toast } from "react-toastify";
+
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+const schema = yup.object({
+    nom: yup
+        .string()
+        .required("Le nom est obligatoire"),
+
+    prenom: yup
+        .string()
+        .required("Le prénom est obligatoire"),
+
+    email: yup
+        .string()
+        .email("Email invalide")
+        .required("L'email est obligatoire"),
+
+    role: yup
+        .string()
+        .required("Le rôle est obligatoire"),
+
+    password: yup
+        .string()
+        .min(8, "Le mot de passe doit contenir au moins 8 caractères")
+        .required("Le mot de passe est obligatoire")
+});
 
 export default function Register() {
 
     const navigate = useNavigate();
 
-    const [loading, setLoading] = useState(false);
-
-    const [formData, setFormData] = useState({
-        nom: "",
-        prenom: "",
-        email: "",
-        role: "AGENT",
-        password: ""
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(schema),
+        defaultValues: {
+            nom: "",
+            prenom: "",
+            email: "",
+            role: "AGENT",
+            password: ""
+        }
     });
 
-    const handleChange = (e) => {
+    const onSubmit = (data) => {
 
-        const { name, value } = e.target;
+        authService.register(data)
 
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+            .then(() => {
 
-    };
+                alert("Compte créé avec succès");
 
-    const handleSubmit = async (e) => {
+                navigate("/login");
 
-        e.preventDefault();
+            })
 
-        try {
+            .catch((error) => {
 
-            setLoading(true);
+                console.log(error);
 
-            await authService.register(formData);
+                alert("Erreur lors de l'inscription");
 
-            toast.success("Compte créé avec succès.");
-
-            navigate("/login");
-
-        } catch (error) {
-
-            toast.error(
-                error.response?.data?.message || "Erreur lors de l'inscription"
-            );
-
-        } finally {
-
-            setLoading(false);
-
-        }
-
+            });
     };
 
     return (
@@ -63,81 +76,88 @@ export default function Register() {
 
             <form
                 className="register-form"
-                onSubmit={handleSubmit}
+                onSubmit={handleSubmit(onSubmit)}
             >
 
                 <h2>Créer un compte</h2>
 
-                <input
-                    type="text"
-                    name="nom"
-                    placeholder="Nom"
-                    value={formData.nom}
-                    onChange={handleChange}
-                    required
-                />
 
                 <input
                     type="text"
-                    name="prenom"
-                    placeholder="Prénom"
-                    value={formData.prenom}
-                    onChange={handleChange}
-                    required
+                    placeholder="Nom"
+                    {...register("nom")}
                 />
+
+                {errors.nom && (
+                    <p>{errors.nom.message}</p>
+                )}
+
+
+                <input
+                    type="text"
+                    placeholder="Prénom"
+                    {...register("prenom")}
+                />
+
+                {errors.prenom && (
+                    <p>{errors.prenom.message}</p>
+                )}
+
 
                 <input
                     type="email"
-                    name="email"
                     placeholder="Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
+                    {...register("email")}
                 />
 
-                <select
-                    name="role"
-                    value={formData.role}
-                    onChange={handleChange}
-                >
+                {errors.email && (
+                    <p>{errors.email.message}</p>
+                )}
 
-                    <option value="MANAGER">MANAGER</option>
-                    <option value="AGENT">AGENT</option>
+
+                <select {...register("role")}>
+
+                    <option value="AGENT">
+                        AGENT
+                    </option>
+
+                    <option value="MANAGER">
+                        MANAGER
+                    </option>
 
                 </select>
 
+                {errors.role && (
+                    <p>{errors.role.message}</p>
+                )}
+
+
                 <input
                     type="password"
-                    name="password"
                     placeholder="Mot de passe"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
+                    {...register("password")}
                 />
 
-                <button
-                    type="submit"
-                    disabled={loading}
-                >
+                {errors.password && (
+                    <p>{errors.password.message}</p>
+                )}
 
-                    {loading ? "Création..." : "S'inscrire"}
 
+                <button type="submit">
+                    S'inscrire
                 </button>
 
-                <p>
 
+                <p>
                     Vous avez déjà un compte ?
 
                     <Link to="/login">
                         Se connecter
                     </Link>
-
                 </p>
 
             </form>
 
         </div>
-
     );
-
 }

@@ -1,79 +1,57 @@
-import { useEffect, useState } from "react";
 import "./ProductForm.css";
 import productService from "../../services/productService";
 
-export default function ProductForm({ product, onClose, onSuccess }) {
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
 
-    const [formData, setFormData] = useState({
+const schema = yup.object({
+    nom: yup
+        .string()
+        .required("Le nom est obligatoire"),
 
-        nom: "",
+    categorie: yup
+        .string()
+        .required("La catégorie est obligatoire"),
 
-        categorie: "",
+    prix: yup
+        .number()
+        .typeError("Le prix doit être un nombre")
+        .positive("Le prix doit être supérieur à 0")
+        .required("Le prix est obligatoire"),
 
-        prix: "",
+    quantity: yup
+        .number()
+        .typeError("Le stock doit être un nombre")
+        .min(0, "Le stock ne peut pas être négatif")
+        .required("Le stock est obligatoire")
+});
 
-        quantity: ""
+export default function ProductForm({ onClose, onSuccess }) {
 
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(schema)
     });
 
-    useEffect(() => {
+    const onSubmit = (data) => {
 
-        if (product && product.id) {
+        productService.create(data)
 
-            setFormData({
+            .then(() => {
 
-                nom: product.nom,
+                onSuccess();
 
-                categorie: product.categorie,
+            })
 
-                prix: product.prix,
+            .catch((error) => {
 
-                quantity: product.quantity
+                console.log(error);
 
             });
-
-        }
-
-    }, [product]);
-
-    const handleChange = (e) => {
-
-        const { name, value } = e.target;
-
-        setFormData({
-
-            ...formData,
-
-            [name]: value
-
-        });
-
-    };
-
-    const handleSubmit = async (e) => {
-
-        e.preventDefault();
-
-        try {
-
-            if (product && product.id) {
-
-                await productService.update(product.id, formData);
-
-            } else {
-
-                await productService.create(formData);
-
-            }
-
-            onSuccess();
-
-        } catch (error) {
-
-            console.log(error);
-
-        }
-
     };
 
     return (
@@ -82,96 +60,61 @@ export default function ProductForm({ product, onClose, onSuccess }) {
 
             <div className="modal-content">
 
-                <h2>
+                <h2>Ajouter Produit</h2>
 
-                    {product?.id ? "Modifier Produit" : "Ajouter Produit"}
-
-                </h2>
-
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit(onSubmit)}>
 
                     <input
-
                         type="text"
-
-                        name="nom"
-
                         placeholder="Nom"
-
-                        value={formData.nom}
-
-                        onChange={handleChange}
-
-                        required
-
+                        {...register("nom")}
                     />
 
-                    <input
+                    {errors.nom && (
+                        <p>{errors.nom.message}</p>
+                    )}
 
+                    <input
                         type="text"
-
-                        name="categorie"
-
                         placeholder="Catégorie"
-
-                        value={formData.categorie}
-
-                        onChange={handleChange}
-
-                        required
-
+                        {...register("categorie")}
                     />
 
+                    {errors.categorie && (
+                        <p>{errors.categorie.message}</p>
+                    )}
+
                     <input
-
                         type="number"
-
-                        name="prix"
-
                         placeholder="Prix"
-
-                        value={formData.prix}
-
-                        onChange={handleChange}
-
-                        required
-
+                        {...register("prix")}
                     />
+
+                    {errors.prix && (
+                        <p>{errors.prix.message}</p>
+                    )}
 
                     <input
-
                         type="number"
-
-                        name="quantity"
-
                         placeholder="Stock"
-
-                        value={formData.quantity}
-
-                        onChange={handleChange}
-
-                        required
-
+                        {...register("quantity")}
                     />
+
+                    {errors.quantity && (
+                        <p>{errors.quantity.message}</p>
+                    )}
 
                     <div className="buttons">
 
                         <button type="submit">
-
-                            {product?.id ? "Modifier" : "Ajouter"}
-
+                            Ajouter
                         </button>
 
                         <button
-
                             type="button"
-
                             onClick={onClose}
-
                         >
-
                             Annuler
-
                         </button>
 
                     </div>
@@ -181,7 +124,5 @@ export default function ProductForm({ product, onClose, onSuccess }) {
             </div>
 
         </div>
-
     );
-
 }

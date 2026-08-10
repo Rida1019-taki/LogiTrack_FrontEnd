@@ -20,20 +20,21 @@ export default function ClientDetails() {
 
     }, []);
 
-    const loadClient = async () => {
+    const loadClient = () => {
 
-        try {
+        clientService.getById(id)
 
-            const response = await clientService.getById(id);
+            .then((response) => {
 
-            setClient(response.data);
+                setClient(response.data);
 
-        } catch (error) {
+            })
 
-            console.log(error);
+            .catch((error) => {
 
-        }
-
+                console.log(error);
+                
+            });
     };
 
     if (!client) {

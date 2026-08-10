@@ -2,64 +2,55 @@ import clientService from "./clientService";
 import productService from "./productService";
 import orderService from "./orderService";
 
-const getDashboard = async () => {
+const getDashboard = () => { 
 
-    const [
-        clients,
-        products,
-        orders,
-        pending,
-        shipped,
-        delivered,
-        lowStock,
-        topProduct,
-        recentOrders
-    ] = await Promise.all([
+    return Promise.all([
 
-        clientService.count(),
+        clientService.count(), 
 
-        productService.count(),
+        productService.count(), 
 
-        orderService.count(),
+        orderService.count(), 
 
         orderService.countByStatus("EN_ATTENTE"),
 
         orderService.countByStatus("EXPEDIEE"),
 
-        orderService.countByStatus("LIVREE"),
+        orderService.countByStatus("LIVREE"), 
 
-        productService.getLowStock(5),
+        productService.getLowStock(5), 
 
-        productService.topProduct(),
+        productService.topProduct(), 
 
         orderService.recent()
+    ])
+        .then((responses) => { 
 
-    ]);
+            return { 
 
-    return {
+                clients: responses[0].data, 
 
-        clients: clients.data,
+                products: responses[1].data, 
 
-        products: products.data,
+                orders: responses[2].data, 
 
-        orders: orders.data,
+                pending: responses[3].data, 
 
-        pending: pending.data,
+                shipped: responses[4].data, 
 
-        shipped: shipped.data,
+                delivered: responses[5].data, 
 
-        delivered: delivered.data,
+                lowStock: responses[6].data, 
 
-        lowStock: lowStock.data,
+                topProduct: responses[7].data, 
 
-        topProduct: topProduct.data,
+                recentOrders: responses[8].data 
+            }; 
+        }); 
+    }; 
 
-        recentOrders: recentOrders.data
+export default { 
 
-    };
-
-};
-
-export default {
-    getDashboard
+    getDashboard 
+    
 };

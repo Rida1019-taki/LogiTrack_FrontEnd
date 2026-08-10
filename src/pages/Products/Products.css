@@ -1,33 +1,38 @@
-.content{
-
-    flex:1;
-
-    padding:30px;
-
+.content {
+    flex: 1;
+    padding: 30px;
 }
 
-.top{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    margin-bottom:20px;
-
+.top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
-.top button{
+.top button {
+    padding: 10px 16px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
 
-    padding:12px 20px;
+.top button:hover {
+    background: #1d4ed8;
+}
 
-    background:#2563eb;
+.top input,
+.top select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
 
-    color:white;
-
-    border:none;
-
-    border-radius:6px;
-
-    cursor:pointer;
-
+.search-price-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }

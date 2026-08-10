@@ -1,194 +1,220 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import "./OrderForm.css";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import clientService from "../../services/clientService";
 import productService from "../../services/productService";
 import orderService from "../../services/orderService";
+
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+const schema = yup.object({
+    clientId: yup
+        .string()
+        .required("Veuillez choisir un client"),
+
+    produitId: yup
+        .string()
+        .required("Veuillez choisir un produit"),
+
+    quantity: yup
+        .number()
+        .typeError("La quantité doit être un nombre")
+        .min(1, "La quantité doit être supérieure à 0")
+        .required("La quantité est obligatoire")
+});
 
 export default function OrderForm() {
     const navigate = useNavigate();
 
     const [clients, setClients] = useState([]);
     const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(false);
 
-    const [selectedClient, setSelectedClient] = useState("");
-    const [selectedProduct, setSelectedProduct] = useState("");
-    const [quantite, setQuantite] = useState(1);
+    const {
+        register,
+        handleSubmit,
+        watch,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(schema),
+        defaultValues: {
+            clientId: "",
+            produitId: "",
+            quantity: 1
+        }
+    });
 
-    const [loading, setLoading] = useState(true);
+    const selectedProduct = watch("produitId");
 
     useEffect(() => {
-        fetchData();
+        getClients();
+        getProducts();
     }, []);
 
-    const fetchData = async () => {
+    const getClients = async () => {
         try {
-            setLoading(true);
+            const response = await clientService.getAll();
 
-            const [resClients, resProducts] = await Promise.all([
-                clientService.getAll(),
-                productService.getAll()
-            ]);
-
-            const clientsData =
-                resClients.data.content || resClients.data || [];
-
-            const productsData =
-                resProducts.data.content || resProducts.data || [];
-
-            setClients(clientsData);
-            setProducts(productsData);
-
+            setClients(
+                response.data.content || response.data || []
+            );
         } catch (error) {
-            console.error("Erreur chargement clients/produits:", error);
-        } finally {
-            setLoading(false);
+            console.error("Erreur clients :", error);
+        }
+    };
+
+    const getProducts = async () => {
+        try {
+            const response = await productService.getAll();
+
+            setProducts(
+                response.data.content || response.data || []
+            );
+        } catch (error) {
+            console.error("Erreur produits :", error);
         }
     };
 
     const selectedProductData = products.find(
         (product) =>
-            String(product.id || product.idProduit) === String(selectedProduct)
+            String(product.id) === String(selectedProduct)
     );
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const onSubmit = async (data) => {
+        const quantity = Number(data.quantity);
 
-        if (!selectedClient || !selectedProduct) {
-            alert("Veuillez sélectionner un client et un produit.");
+        if (!selectedProductData) {
+            alert("Veuillez choisir un produit.");
             return;
         }
 
-        const quantity = parseInt(quantite, 10);
-
-        if (!quantity || quantity < 1) {
-            alert("La quantité doit être supérieure à 0.");
+        if (quantity > selectedProductData.quantity) {
+            alert(
+                `Stock insuffisant. Stock disponible : ${selectedProductData.quantity}`
+            );
             return;
         }
 
-        const stock = selectedProductData?.quantity ?? 0;
-
-        if (quantity > stock) {
-            alert(`Stock insuffisant. Stock disponible : ${stock}`);
-            return;
-        }
+        const order = {
+            clientId: Number(data.clientId),
+            produits: [
+                {
+                    produitId: Number(data.produitId),
+                    quantity: quantity
+                }
+            ]
+        };
 
         try {
-            const orderResponse = await orderService.create({
-                clientId: Number(selectedClient)
-            });
+            setLoading(true);
 
-            const orderId =
-                orderResponse.data.idCommande ||
-                orderResponse.data.id;
+            await orderService.create(order);
 
-            if (!orderId) {
-                throw new Error("ID de la commande introuvable.");
-            }
-
-            await orderService.addProduct(orderId, {
-                produitId: Number(selectedProduct),
-                quantity: quantity
-            });
+            alert("Commande créée avec succès");
 
             navigate("/orders");
-
         } catch (error) {
-            console.error("Erreur création commande:", error);
+            console.error("Erreur complète :", error);
 
-            const message =
-                error.response?.data?.message ||
-                error.response?.data ||
-                "Impossible de créer la commande.";
+            if (error.response) {
+                console.error("Status :", error.response.status);
+                console.error("Data :", error.response.data);
+            }
 
-            alert(message);
+            if (error.response?.status === 403) {
+                alert(
+                    "Accès refusé. Votre compte n'a pas les permissions nécessaires."
+                );
+            } else if (error.response?.status === 400) {
+                alert(
+                    error.response?.data?.message ||
+                    "Les données de la commande sont invalides."
+                );
+            } else {
+                alert(
+                    "Erreur lors de la création de la commande."
+                );
+            }
+        } finally {
+            setLoading(false);
         }
     };
 
-    if (loading) {
-        return <p>Chargement...</p>;
-    }
-
     return (
-        <div style={{ maxWidth: "600px", margin: "40px auto", padding: "20px" }}>
-
+        <div className="order-form">
             <h2>Nouvelle Commande</h2>
 
-            <form onSubmit={handleSubmit}>
-
-                <div style={{ marginBottom: "15px" }}>
-                    <label>Client :</label>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div>
+                    <label htmlFor="clientId">
+                        Client :
+                    </label>
 
                     <select
-                        style={{
-                            width: "100%",
-                            padding: "8px",
-                            marginTop: "5px"
-                        }}
-                        value={selectedClient}
-                        onChange={(e) => setSelectedClient(e.target.value)}
+                        id="clientId"
+                        {...register("clientId")}
                     >
                         <option value="">
                             Choisir un client
                         </option>
 
-                        {clients.map((client) => {
-                            const clientId =
-                                client.id || client.idClient;
-
-                            return (
-                                <option
-                                    key={clientId}
-                                    value={clientId}
-                                >
-                                    {client.nom}
-                                </option>
-                            );
-                        })}
+                        {clients.map((client) => (
+                            <option
+                                key={client.id}
+                                value={client.id}
+                            >
+                                {client.nom}
+                            </option>
+                        ))}
                     </select>
+
+                    {errors.clientId && (
+                        <p className="error">
+                            {errors.clientId.message}
+                        </p>
+                    )}
                 </div>
 
-                <div style={{ marginBottom: "15px" }}>
-                    <label>Produit :</label>
+                <div>
+                    <label htmlFor="produitId">
+                        Produit :
+                    </label>
 
                     <select
-                        style={{
-                            width: "100%",
-                            padding: "8px",
-                            marginTop: "5px"
-                        }}
-                        value={selectedProduct}
-                        onChange={(e) => {
-                            setSelectedProduct(e.target.value);
-                            setQuantite(1);
-                        }}
+                        id="produitId"
+                        {...register("produitId")}
                     >
                         <option value="">
                             Choisir un produit
                         </option>
 
-                        {products.map((product) => {
-                            const productId =
-                                product.id || product.idProduit;
-
-                            return (
-                                <option
-                                    key={productId}
-                                    value={productId}
-                                    disabled={product.quantity <= 0}
-                                >
-                                    {product.nom} - {product.prix} DH
-                                    {" "}(
-                                    Stock: {product.quantity}
-                                    )
-                                </option>
-                            );
-                        })}
+                        {products.map((product) => (
+                            <option
+                                key={product.id}
+                                value={product.id}
+                                disabled={product.quantity <= 0}
+                            >
+                                {product.nom}
+                                {" - "}
+                                {product.prix}
+                                {" DH - Stock : "}
+                                {product.quantity}
+                            </option>
+                        ))}
                     </select>
+
+                    {errors.produitId && (
+                        <p className="error">
+                            {errors.produitId.message}
+                        </p>
+                    )}
                 </div>
 
                 {selectedProductData && (
-                    <p>
+                    <p className="stock-info">
                         Stock disponible :{" "}
                         <strong>
                             {selectedProductData.quantity}
@@ -196,54 +222,44 @@ export default function OrderForm() {
                     </p>
                 )}
 
-                <div style={{ marginBottom: "15px" }}>
-                    <label>Quantité :</label>
+                <div>
+                    <label htmlFor="quantity">
+                        Quantité :
+                    </label>
 
                     <input
+                        id="quantity"
                         type="number"
                         min="1"
                         max={selectedProductData?.quantity || 1}
-                        style={{
-                            width: "100%",
-                            padding: "8px",
-                            marginTop: "5px"
-                        }}
-                        value={quantite}
-                        onChange={(e) => setQuantite(e.target.value)}
+                        {...register("quantity")}
                     />
+
+                    {errors.quantity && (
+                        <p className="error">
+                            {errors.quantity.message}
+                        </p>
+                    )}
                 </div>
 
-                <div
-                    style={{
-                        display: "flex",
-                        gap: "10px",
-                        justifyContent: "flex-end"
-                    }}
-                >
+                <div className="form-actions">
                     <button
                         type="button"
                         onClick={() => navigate("/orders")}
-                        style={{
-                            padding: "8px 16px"
-                        }}
+                        disabled={loading}
                     >
                         Annuler
                     </button>
 
                     <button
                         type="submit"
-                        style={{
-                            padding: "8px 16px",
-                            backgroundColor: "#0056b3",
-                            color: "#fff",
-                            border: "none",
-                            borderRadius: "4px"
-                        }}
+                        disabled={loading}
                     >
-                        Enregistrer
+                        {loading
+                            ? "Création..."
+                            : "Enregistrer"}
                     </button>
                 </div>
-
             </form>
         </div>
     );

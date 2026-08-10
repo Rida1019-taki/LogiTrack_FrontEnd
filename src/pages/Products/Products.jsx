@@ -5,125 +5,229 @@ import Navbar from "../../components/Navbar/Navbar";
 import Sidebar from "../../components/Sidebar/Sidebar";
 
 import ProductList from "../../components/ProductList/ProductList";
-import ProductForm from "../../components/ProductForm/ProductForm";
+import AddProductForm from "../../components/ProductForm/ProductForm";
+import EditProductForm from "../../components/ProductForm/EditProductForm";
+
 import SearchBar from "../../components/SearchBar/SearchBar";
 import Pagination from "../../components/Pagination/Pagination";
 
 import productService from "../../services/productService";
 
 export default function Products() {
+
     const [products, setProducts] = useState([]);
+
     const [page, setPage] = useState(0);
     const [size] = useState(5);
     const [totalPages, setTotalPages] = useState(0);
 
     const [category, setCategory] = useState("");
     const [price, setPrice] = useState("");
-    const [isLowStockFilter, setIsLowStockFilter] = useState(false);
 
-    const [product, setProduct] = useState(null);
+    const [lowStock, setLowStock] = useState(false);
+
+    const [productToEdit, setProductToEdit] = useState(null);
+    const [showAddForm, setShowAddForm] = useState(false);
+
     const [sortOrder, setSortOrder] = useState("asc");
 
-    const loadProducts = async () => {
-        try {
-            const response = await productService.getAll(
-                page,
-                size,
-                sortOrder
-            );
+    const role = localStorage.getItem("role");
 
-            setProducts(response.data.content || response.data);
-            setTotalPages(response.data.totalPages || 1);
-        } catch (error) {
-            console.error("Erreur chargement produits:", error);
-        }
+
+    const loadProducts = () => {
+
+        productService
+            .getAll(page, size, sortOrder)
+            .then((response) => {
+
+                setProducts(
+                    response.data.content || response.data
+                );
+
+                setTotalPages(
+                    response.data.totalPages || 1
+                );
+
+            })
+            .catch((error) => {
+
+                console.log(
+                    "Erreur chargement produits :",
+                    error
+                );
+
+            });
     };
+
 
     useEffect(() => {
-        if (!isLowStockFilter && !category && !price) {
+
+        if (
+            category === "" &&
+            price === "" &&
+            lowStock === false
+        ) {
             loadProducts();
         }
-    }, [page, size, sortOrder]);
 
-    const searchCategory = async () => {
+    }, [page, sortOrder]);
+
+
+    const searchCategory = () => {
+
         if (category.trim() === "") {
-            handleResetFilters();
+            showAllProducts();
             return;
         }
 
-        try {
-            const response = await productService.getByCategory(category);
+        productService
+            .getByCategory(category)
+            .then((response) => {
 
-            setProducts(response.data);
-            setTotalPages(1);
-            setPrice("");
-            setIsLowStockFilter(false);
-        } catch (error) {
-            console.error("Erreur recherche catégorie:", error);
-        }
+                setProducts(response.data);
+                setTotalPages(1);
+
+                setPrice("");
+                setLowStock(false);
+
+            })
+            .catch((error) => {
+
+                console.log(
+                    "Erreur recherche catégorie :",
+                    error
+                );
+
+            });
     };
 
-    const searchPrice = async () => {
-        if (!price) {
-            handleResetFilters();
+
+    const searchPrice = () => {
+
+        if (price === "") {
+            showAllProducts();
             return;
         }
 
-        try {
-            const response = await productService.getByPriceExact(price);
+        productService
+            .getByPriceExact(price)
+            .then((response) => {
 
-            setProducts(response.data);
-            setTotalPages(1);
-            setCategory("");
-            setIsLowStockFilter(false);
-        } catch (error) {
-            console.error("Erreur recherche prix exact:", error);
-        }
+                setProducts(response.data);
+                setTotalPages(1);
+
+                setCategory("");
+                setLowStock(false);
+
+            })
+            .catch((error) => {
+
+                console.log(
+                    "Erreur recherche prix :",
+                    error
+                );
+
+            });
     };
 
-    const handleLowStock = async () => {
-        try {
-            const response = await productService.getLowStock(20);
 
-            setProducts(response.data.content || response.data);
-            setTotalPages(1);
-            setCategory("");
-            setPrice("");
-            setIsLowStockFilter(true);
-        } catch (error) {
-            console.error("Erreur produits stock faible:", error);
-        }
+    const showLowStock = () => {
+
+        productService
+            .getLowStock(20)
+            .then((response) => {
+
+                setProducts(
+                    response.data.content || response.data
+                );
+
+                setTotalPages(1);
+
+                setCategory("");
+                setPrice("");
+
+                setLowStock(true);
+
+            })
+            .catch((error) => {
+
+                console.log(
+                    "Erreur stock faible :",
+                    error
+                );
+
+            });
     };
 
-    const handleResetFilters = () => {
+
+    const showAllProducts = () => {
+
         setCategory("");
         setPrice("");
-        setIsLowStockFilter(false);
+        setLowStock(false);
         setPage(0);
+
+        productService
+            .getAll(0, size, sortOrder)
+            .then((response) => {
+
+                setProducts(
+                    response.data.content || response.data
+                );
+
+                setTotalPages(
+                    response.data.totalPages || 1
+                );
+
+            })
+            .catch((error) => {
+
+                console.log(
+                    "Erreur chargement produits :",
+                    error
+                );
+
+            });
     };
 
-    const handleSortChange = (e) => {
+
+    const changeSort = (e) => {
+
         setSortOrder(e.target.value);
         setPage(0);
+
     };
+
+
+    const addSuccess = () => {
+
+        setShowAddForm(false);
+
+        showAllProducts();
+
+    };
+
+
+    const editSuccess = () => {
+
+        setProductToEdit(null);
+
+        showAllProducts();
+
+    };
+
 
     return (
         <>
             <Navbar />
 
             <div className="layout">
+
                 <Sidebar />
 
                 <main className="content">
 
-                    <div
-                        className="top"
-                        style={{
-                            flexWrap: "wrap",
-                            gap: "10px",
-                            alignItems: "center"
-                        }}
-                    >
+                    <div className="top">
 
                         <SearchBar
                             value={category}
@@ -132,117 +236,117 @@ export default function Products() {
                             placeholder="Catégorie..."
                         />
 
-                        <div
-                            className="search-price-box"
-                            style={{
-                                display: "flex",
-                                gap: "5px",
-                                alignItems: "center"
-                            }}
-                        >
+
+                        <div className="search-price-box">
+
                             <input
                                 type="number"
-                                placeholder="Prix Exact (DH)"
+                                placeholder="Prix"
                                 value={price}
-                                onChange={(e) => setPrice(e.target.value)}
-                                style={{
-                                    padding: "8px",
-                                    borderRadius: "4px",
-                                    border: "1px solid #ccc"
-                                }}
+                                onChange={(e) =>
+                                    setPrice(e.target.value)
+                                }
                             />
 
                             <button onClick={searchPrice}>
                                 Filtrer Prix
                             </button>
+
                         </div>
 
+
                         <select
-                            className="sort-select"
                             value={sortOrder}
-                            onChange={handleSortChange}
+                            onChange={changeSort}
                         >
+
                             <option value="asc">
-                                Nom : A → Z
+                                Nom A → Z
                             </option>
 
                             <option value="desc">
-                                Nom : Z → A
+                                Nom Z → A
                             </option>
+
                         </select>
 
-                        <button
-                            onClick={handleLowStock}
-                            style={{
-                                backgroundColor: isLowStockFilter
-                                    ? "#dc2626"
-                                    : "#f59e0b",
-                                color: "#fff",
-                                fontWeight: "bold"
-                            }}
-                        >
-                            {isLowStockFilter
-                                ? "Stock Faible (Actif ⚠️)"
-                                : "Stock Faible ⚠️"}
+
+                        <button onClick={showLowStock}>
+                            Stock Faible
                         </button>
 
-                        <button
-                            onClick={handleResetFilters}
-                            style={{
-                                backgroundColor: "#64748b",
-                                color: "#fff"
-                            }}
-                        >
+
+                        <button onClick={showAllProducts}>
                             Tous les produits
                         </button>
 
-                        <button
-                            onClick={() => setProduct({})}
-                            style={{
-                                backgroundColor: "#2563eb",
-                                color: "#fff"
-                            }}
-                        >
-                            + Ajouter
-                        </button>
+
+                        {(role === "ADMIN" ||
+                            role === "MANAGER") && (
+
+                            <button
+                                onClick={() =>
+                                    setShowAddForm(true)
+                                }
+                            >
+                                + Ajouter
+                            </button>
+
+                        )}
 
                     </div>
 
+
                     <ProductList
                         products={products}
-                        onEdit={setProduct}
+                        onEdit={setProductToEdit}
                         onRefresh={
-                            isLowStockFilter
-                                ? handleLowStock
+                            lowStock
+                                ? showLowStock
                                 : loadProducts
                         }
                     />
 
-                    {!isLowStockFilter && !category && !price && (
-                        <Pagination
-                            page={page}
-                            totalPages={totalPages}
-                            onPageChange={setPage}
+
+                    {!lowStock &&
+                        category === "" &&
+                        price === "" && (
+
+                            <Pagination
+                                page={page}
+                                totalPages={totalPages}
+                                onPageChange={setPage}
+                            />
+
+                        )}
+
+
+                    {showAddForm && (
+
+                        <AddProductForm
+                            onClose={() =>
+                                setShowAddForm(false)
+                            }
+                            onSuccess={addSuccess}
                         />
+
                     )}
 
-                    {product !== null && (
-                        <ProductForm
-                            product={product}
-                            onClose={() => setProduct(null)}
-                            onSuccess={() => {
-                                setProduct(null);
 
-                                if (isLowStockFilter) {
-                                    handleLowStock();
-                                } else {
-                                    loadProducts();
-                                }
-                            }}
+                    {productToEdit && (
+
+                        <EditProductForm
+                            product={productToEdit}
+                            onClose={() =>
+                                setProductToEdit(null)
+                            }
+                            onSuccess={editSuccess}
                         />
+
                     )}
 
                 </main>
+
             </div>
         </>
     );

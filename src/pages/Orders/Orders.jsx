@@ -14,10 +14,13 @@ export default function Orders() {
 
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
+
     const [page, setPage] = useState(0);
     const [size] = useState(5);
     const [totalPages, setTotalPages] = useState(0);
+
     const [sortOrder, setSortOrder] = useState("asc");
+
     const [orderToDelete, setOrderToDelete] = useState(null);
 
     const role = localStorage.getItem("role");
@@ -26,27 +29,23 @@ export default function Orders() {
         fetchOrders();
     }, [page, size, sortOrder]);
 
-    const fetchOrders = async () => {
-        try {
-            setLoading(true);
+    const fetchOrders = () => {
+        setLoading(true);
 
-            const response = await orderService.getAll(
-                page,
-                size,
-                sortOrder
-            );
-
-            setOrders(response.data.content || []);
-            setTotalPages(response.data.totalPages || 0);
-
-        } catch (error) {
-            console.error(
-                "Erreur lors du chargement des commandes:",
-                error
-            );
-        } finally {
-            setLoading(false);
-        }
+        orderService.getAll(page, size, sortOrder)
+            .then((response) => {
+                setOrders(response.data.content || []);
+                setTotalPages(response.data.totalPages || 0);
+            })
+            .catch((error) => {
+                console.error(
+                    "Erreur lors du chargement des commandes:",
+                    error
+                );
+            })
+            .finally(() => {
+                setLoading(false);
+            });
     };
 
     const getOrderId = (order) => {
@@ -65,36 +64,32 @@ export default function Orders() {
         return "N/A";
     };
 
-    const handleStatusChange = async (order, newStatus) => {
+    const handleStatusChange = (order, newStatus) => {
         const targetId = getOrderId(order);
 
         if (!targetId) return;
 
-        try {
-            await orderService.updateStatus(
-                targetId,
-                newStatus
-            );
+        orderService.updateStatus(targetId, newStatus)
+            .then(() => {
+                setOrders((prevOrders) =>
+                    prevOrders.map((o) =>
+                        getOrderId(o) === targetId
+                            ? {
+                                ...o,
+                                statut: newStatus
+                            }
+                            : o
+                    )
+                );
+            })
+            .catch((error) => {
+                console.error(
+                    "Erreur de mise à jour du statut:",
+                    error
+                );
 
-            setOrders((prevOrders) =>
-                prevOrders.map((o) =>
-                    getOrderId(o) === targetId
-                        ? {
-                            ...o,
-                            statut: newStatus
-                        }
-                        : o
-                )
-            );
-
-        } catch (error) {
-            console.error(
-                "Erreur de mise à jour du statut:",
-                error
-            );
-
-            alert("Impossible de modifier le statut.");
-        }
+                alert("Impossible de modifier le statut.");
+            });
     };
 
     const handleDelete = (order) => {
@@ -108,25 +103,24 @@ export default function Orders() {
         });
     };
 
-    const confirmDelete = async () => {
+    const confirmDelete = () => {
         if (!orderToDelete) return;
 
-        try {
-            await orderService.remove(orderToDelete.id);
+        orderService.remove(orderToDelete.id)
+            .then(() => {
+                fetchOrders();
+            })
+            .catch((error) => {
+                console.error(
+                    "Erreur lors de la suppression:",
+                    error
+                );
 
-            await fetchOrders();
-
-        } catch (error) {
-            console.error(
-                "Erreur lors de la suppression:",
-                error
-            );
-
-            alert("Impossible de supprimer la commande.");
-
-        } finally {
-            setOrderToDelete(null);
-        }
+                alert("Impossible de supprimer la commande.");
+            })
+            .finally(() => {
+                setOrderToDelete(null);
+            });
     };
 
     const cancelDelete = () => {
@@ -253,7 +247,6 @@ export default function Orders() {
                                                             )
                                                         }
                                                     >
-
                                                         <option value="EN_ATTENTE">
                                                             EN_ATTENTE
                                                         </option>
@@ -269,7 +262,6 @@ export default function Orders() {
                                                         <option value="ANNULEE">
                                                             ANNULEE
                                                         </option>
-
                                                     </select>
 
                                                 </td>
@@ -313,7 +305,6 @@ export default function Orders() {
                                             </tr>
                                         );
                                     })
-
                                 )}
 
                             </tbody>
@@ -339,7 +330,9 @@ export default function Orders() {
                             </span>
 
                             <button
-                                disabled={page >= totalPages - 1}
+                                disabled={
+                                    page >= totalPages - 1
+                                }
                                 onClick={() =>
                                     setPage(page + 1)
                                 }

@@ -1,108 +1,121 @@
-import { useEffect, useState } from "react";
 import "./ClientForm.css";
 import clientService from "../../services/clientService";
 
-export default function ClientForm({ client, onClose, onSuccess }) {
-    const [formData, setFormData] = useState({
-        nom: "",
-        email: "",
-        telefone: "",
-        ville: ""
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+const schema = yup.object({
+    nom: yup
+        .string()
+        .required("Le nom est obligatoire"),
+
+    email: yup
+        .string()
+        .email("Email invalide")
+        .required("L'email est obligatoire"),
+
+    telefone: yup
+        .string()
+        .required("Le téléphone est obligatoire"),
+
+    ville: yup
+        .string()
+        .required("La ville est obligatoire")
+});
+
+export default function ClientForm({ onClose, onSuccess }) {
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(schema)
     });
 
-    useEffect(() => {
-        if (client && client.id) {
-            setFormData({
-                nom: client.nom || "",
-                email: client.email || "",
-                telefone: client.telefone || "",
-                ville: client.ville || ""
-            });
-        } else {
-            setFormData({
-                nom: "",
-                email: "",
-                telefone: "",
-                ville: ""
-            });
-        }
-    }, [client]);
+    const onSubmit = (data) => {
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value
-        }));
+        clientService.create(data)
+
+            .then(() => {
+
+                onSuccess();
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+            });
     };
 
-    const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-        if (client && client.id) {
-            await clientService.update(client.id, formData);
-        } else {
-            await clientService.create(formData);
-        }
-        onSuccess(); 
-    } catch (error) {
-        console.error("Erreur lors de l'enregistrement:", error);
-    }
-};
-
     return (
-        <div className="modal-content">
-            <h2>
-                {client && client.id ? "Modifier Client" : "Ajouter Client"}
-            </h2>
 
-            <form onSubmit={handleSubmit}>
+        <div className="modal-content">
+
+            <h2>Ajouter Client</h2>
+
+            <form onSubmit={handleSubmit(onSubmit)}>
+
                 <input
                     type="text"
-                    name="nom"
                     placeholder="Nom"
-                    value={formData.nom}
-                    onChange={handleChange}
-                    required
+                    {...register("nom")}
                 />
+
+                {errors.nom && (
+                    <p>{errors.nom.message}</p>
+                )}
 
                 <input
                     type="email"
-                    name="email"
                     placeholder="Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
+                    {...register("email")}
                 />
+
+                {errors.email && (
+                    <p>{errors.email.message}</p>
+                )}
 
                 <input
                     type="text"
-                    name="telefone"
                     placeholder="Téléphone"
-                    value={formData.telefone}
-                    onChange={handleChange}
-                    required
+                    {...register("telefone")}
                 />
+
+                {errors.telefone && (
+                    <p>{errors.telefone.message}</p>
+                )}
 
                 <input
                     type="text"
-                    name="ville"
                     placeholder="Ville"
-                    value={formData.ville}
-                    onChange={handleChange}
-                    required
+                    {...register("ville")}
                 />
+
+                {errors.ville && (
+                    <p>{errors.ville.message}</p>
+                )}
 
                 <div className="buttons">
+
                     <button type="submit">
-                        {client && client.id ? "Modifier" : "Ajouter"}
+                        Ajouter
                     </button>
 
-                    <button type="button" onClick={onClose}>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                    >
                         Annuler
                     </button>
+
                 </div>
+
             </form>
+
         </div>
     );
-}   
+}

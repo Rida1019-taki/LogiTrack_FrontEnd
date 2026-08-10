@@ -1,37 +1,46 @@
 import "./ProductList.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+
 import productService from "../../services/productService";
 import ConfirmDialog from "../../components/ConfirmDialog/ConfirmDialog";
 
 export default function ProductList({
-    products,
+    products = [],
     onEdit,
     onRefresh
 }) {
+
     const role = localStorage.getItem("role");
+
     const [productToDelete, setProductToDelete] = useState(null);
 
     const deleteProduct = (product) => {
-        if (!product?.id) return;
+
+        if (!product.id) {
+            return;
+        }
+
         setProductToDelete(product);
     };
 
-    const confirmDelete = async () => {
-        if (!productToDelete) return;
+    const confirmDelete = () => {
 
-        try {
-            await productService.delete(productToDelete.id);
-            await onRefresh();
-        } catch (error) {
-            console.error(
-                "Erreur lors de la suppression du produit:",
-                error
-            );
-            alert("Impossible de supprimer le produit.");
-        } finally {
-            setProductToDelete(null);
+        if (!productToDelete) {
+            return;
         }
+
+        productService.delete(productToDelete.id)
+            .then(() => {
+                onRefresh();
+            })
+            .catch((error) => {
+                console.log(error);
+                alert("Impossible de supprimer le produit.");
+            })
+            .finally(() => {
+                setProductToDelete(null);
+            });
     };
 
     const cancelDelete = () => {
@@ -41,6 +50,7 @@ export default function ProductList({
     return (
         <>
             <table className="table">
+
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -53,50 +63,85 @@ export default function ProductList({
                 </thead>
 
                 <tbody>
-                    {products.map((product) => (
-                        <tr key={product.id}>
-                            <td>{product.id}</td>
-                            <td>{product.nom}</td>
-                            <td>{product.categorie}</td>
-                            <td>{product.prix} DH</td>
-                            <td>{product.quantity}</td>
 
-                            <td>
-                                <Link to={`/products/${product.id}`}>
-                                    Voir
-                                </Link>
+                    {products.length > 0 ? (
 
-                                {(role === "ADMIN" ||
-                                    role === "MANAGER") && (
-                                    <button
-                                        onClick={() => onEdit(product)}
-                                    >
-                                        Modifier
-                                    </button>
-                                )}
+                        products.map((product) => (
 
-                                {role === "ADMIN" && (
-                                    <button
-                                        className="delete"
-                                        onClick={() =>
-                                            deleteProduct(product)
-                                        }
-                                    >
-                                        Supprimer
-                                    </button>
-                                )}
+                            <tr key={product.id}>
+
+                                <td>{product.id}</td>
+
+                                <td>{product.nom}</td>
+
+                                <td>{product.categorie}</td>
+
+                                <td>{product.prix} DH</td>
+
+                                <td>{product.quantity}</td>
+
+                                <td>
+
+                                    <Link to={`/products/${product.id}`}>
+                                        Voir
+                                    </Link>
+
+                                    {(role === "ADMIN" ||
+                                        role === "MANAGER") && (
+
+                                        <button
+                                            onClick={() =>
+                                                onEdit(product)
+                                            }
+                                        >
+                                            Modifier
+                                        </button>
+
+                                    )}
+
+                                    {role === "ADMIN" && (
+
+                                        <button
+                                            className="delete"
+                                            onClick={() =>
+                                                deleteProduct(product)
+                                            }
+                                        >
+                                            Supprimer
+                                        </button>
+
+                                    )}
+
+                                </td>
+
+                            </tr>
+
+                        ))
+
+                    ) : (
+
+                        <tr>
+                            <td colSpan="6">
+                                Aucun produit trouvé.
                             </td>
                         </tr>
-                    ))}
+
+                    )}
+
                 </tbody>
+
             </table>
 
             {productToDelete && (
+
                 <ConfirmDialog
-                    message={`Voulez-vous vraiment supprimer le produit "${productToDelete.nom}" ?`}
+                    message={
+                        `Voulez-vous vraiment supprimer le produit "${productToDelete.nom}" ?`
+                    }
                     onConfirm={confirmDelete}
                     onCancel={cancelDelete}
                 />
+
             )}
         </>
     );

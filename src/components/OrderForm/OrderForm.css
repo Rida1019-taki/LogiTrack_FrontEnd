@@ -1,30 +1,44 @@
-.order-form{
+```css
+.order-form {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-sizing: border-box;
+}
+
+.order-form h2 {
+    text-align: center;
+    color: #1e293b;
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.order-form form {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-.order-form h2{
-    text-align: center;
-    color: #1e293b;
-    margin-bottom: 10px;
-    font-size: 24px;
-}
-
-.form-group{
+.order-form form > div {
     display: flex;
     flex-direction: column;
 }
 
-.form-group label{
+.order-form label {
     margin-bottom: 8px;
     font-size: 15px;
     font-weight: 600;
     color: #374151;
 }
 
-.form-group input,
-.form-group select{
+.order-form input,
+.order-form select {
     width: 100%;
     padding: 12px 15px;
     border: 1px solid #d1d5db;
@@ -32,63 +46,95 @@
     outline: none;
     font-size: 15px;
     background: #fff;
-    transition: .25s;
+    color: #1f2937;
+    transition: 0.25s;
     box-sizing: border-box;
 }
 
-.form-group input:focus,
-.form-group select:focus{
+.order-form input:focus,
+.order-form select:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-.actions{
+.order-form select {
+    cursor: pointer;
+}
+
+.order-form input:disabled,
+.order-form select:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.order-form .error {
+    margin: 6px 0 0;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.order-form .stock-info {
+    margin: -8px 0 0;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-radius: 8px;
+    color: #1d4ed8;
+    font-size: 14px;
+}
+
+.form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
     margin-top: 10px;
 }
 
-.actions button{
+.form-actions button {
     border: none;
     border-radius: 8px;
     padding: 12px 22px;
     cursor: pointer;
     font-size: 15px;
     font-weight: 600;
-    transition: .3s;
+    transition: 0.25s;
 }
 
-.actions button[type="submit"]{
+.form-actions button[type="submit"] {
     background: #2563eb;
     color: white;
 }
 
-.actions button[type="submit"]:hover{
+.form-actions button[type="submit"]:hover {
     background: #1d4ed8;
 }
 
-.cancel-btn{
+.form-actions button[type="button"] {
     background: #e5e7eb;
     color: #374151;
 }
 
-.cancel-btn:hover{
+.form-actions button[type="button"]:hover {
     background: #d1d5db;
 }
 
-@media(max-width:768px){
+.form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
-    .order-form{
-        gap:15px;
+@media (max-width: 768px) {
+    .order-form {
+        width: calc(100% - 30px);
+        margin: 20px auto;
+        padding: 20px;
     }
 
-    .actions{
+    .form-actions {
         flex-direction: column;
     }
 
-    .actions button{
-        width:100%;
+    .form-actions button {
+        width: 100%;
     }
-
 }
+```
