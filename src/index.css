@@ -1,13 +1,107 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand — Deep Navy */
+  --color-brand-50:  #f4f7fb;
+  --color-brand-100: #e9eff8;
+  --color-brand-200: #c9d9ec;
+  --color-brand-300: #9eb9d9;
+  --color-brand-400: #6f94bd;
+  --color-brand-500: #4a709c;
+  --color-brand-600: #32577f;
+  --color-brand-700: #1e3a5f;
+  --color-brand-800: #16304f;
+  --color-brand-900: #112840;
+
+  /* Semantic aliases */
+  --color-canvas:    #f5f7fa;
+  --color-surface:   #ffffff;
+  --color-ink:       #172033;
+  --color-ink-muted: #667085;
+  --color-line:      #e4e7ec;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root {
+  /* ── LogiTrack Design Tokens ───────────────────────────────
+     Palette SaaS / ERP logistique : navy + blanc + light gray
+     + slate. Couleurs fonctionnelles utilisées avec parcimonie. */
+  --lt-primary:          #1e3a5f;
+  --lt-primary-hover:    #16304f;
+  --lt-primary-active:   #112840;
+  --lt-primary-soft:     #e9eff8;
+  --lt-primary-soft-text:#335279;
+
+  --lt-bg:               #f5f7fa;
+  --lt-surface:          #ffffff;
+  --lt-surface-hover:    #f8f9fb;
+
+  --lt-text-heading:     #172033;
+  --lt-text:             #344054;
+  --lt-muted:            #667085;
+  --lt-faint:            #98a2b3;
+
+  --lt-border:           #e4e7ec;
+  --lt-border-soft:      #eef1f6;
+  --lt-border-strong:    #d0d5dd;
+
+  /* Fonctionnels — utilisés uniquement quand ils portent du sens */
+  --lt-info:             #2563eb;
+  --lt-info-hover:       #1d4ed8;
+  --lt-info-soft:        #eff6ff;
+
+  --lt-success:          #15803d;
+  --lt-success-soft:     #dcfce7;
+
+  --lt-warning:          #d97706;
+  --lt-warning-soft:     #fef3c7;
+
+  --lt-danger:           #d92d20;
+  --lt-danger-hover:     #b42318;
+  --lt-danger-soft:      #fef3f2;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-slate-900 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm rounded-2xl;
+  }
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdown-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-drawer-in {
+  animation: drawer-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }

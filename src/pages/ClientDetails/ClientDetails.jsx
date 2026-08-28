@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import clientService from "../../services/clientService";
 
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 
 export default function ClientDetails() {
 
@@ -50,7 +50,7 @@ export default function ClientDetails() {
 
             <div className="layout">
 
-                <Sidebar />
+
 
                 <div className="details">
 

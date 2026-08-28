@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 
 import productService from "../../services/productService";
 
@@ -51,7 +51,7 @@ export default function ProductDetails() {
 
             <div className="layout">
 
-                <Sidebar />
+
 
                 <div className="details">
 

@@ -40,7 +40,7 @@
 
     margin-bottom:15px;
 
-    border:1px solid #ddd;
+    border:1px solid var(--lt-border);
 
     border-radius:6px;
 
@@ -70,7 +70,7 @@
 
 .buttons button:first-child{
 
-    background:#2563eb;
+    background:var(--lt-primary);
 
     color:white;
 
@@ -78,7 +78,7 @@
 
 .buttons button:last-child{
 
-    background:#ef4444;
+    background:var(--lt-danger);
 
     color:white;
 

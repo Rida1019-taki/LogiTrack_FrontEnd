@@ -9,7 +9,7 @@
 }
 
 .order-table thead {
-    background: #2563eb;
+    background: var(--lt-primary);
     color: #fff;
 }
 
@@ -22,13 +22,13 @@
 
 .order-table td {
     padding: 16px;
-    border-bottom: 1px solid #e5e7eb;
-    color: #374151;
+    border-bottom: 1px solid var(--lt-border);
+    color: var(--lt-text);
     vertical-align: top;
 }
 
 .order-table tbody tr:hover {
-    background: #f8fafc;
+    background: var(--lt-bg);
 }
 
 .order-table tbody tr:last-child td {
@@ -36,8 +36,8 @@
 }
 
 .order-table td div {
-    background: #eff6ff;
-    color: #2563eb;
+    background: var(--lt-info-soft);
+    color: var(--lt-primary);
     padding: 5px 10px;
     border-radius: 6px;
     display: inline-block;

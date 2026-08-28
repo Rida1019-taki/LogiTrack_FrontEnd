@@ -1,7 +1,7 @@
 .navbar {
   height: 60px;
   background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--lt-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -17,7 +17,7 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #2563eb; 
+  color: var(--lt-primary); 
   letter-spacing: -0.5px;
 }
 
@@ -31,18 +31,18 @@
 .navbar-user span {
   font-size: 14px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--lt-text-heading);
   line-height: 1.2;
 }
 
 .navbar-user small {
   font-size: 11px;
   font-weight: 600;
-  color: #475569;
-  background-color: #f1f5f9;
+  color: var(--lt-muted);
+  background-color: var(--lt-border-soft);
   padding: 2px 8px;
   border-radius: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--lt-border);
 }

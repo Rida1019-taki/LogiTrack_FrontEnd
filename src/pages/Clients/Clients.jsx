@@ -2,7 +2,7 @@ import "./Clients.css";
 import { useEffect, useState } from "react";
 
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 
 import ClientList from "../../components/ClientList/ClientList";
 import AddClientForm from "../../components/ClientForm/ClientForm";
@@ -140,7 +140,7 @@ export default function Clients() {
 
             <div className="layout">
 
-                <Sidebar />
+
 
                 <main className="content">
 

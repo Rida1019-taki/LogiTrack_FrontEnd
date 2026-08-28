@@ -30,7 +30,7 @@
 .form-group select,
 .form-group input {
     padding: 8px 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--lt-border-strong);
     border-radius: 4px;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .btn-cancel {
-    background: #64748b;
+    background: var(--lt-muted);
     color: white;
     border: none;
     padding: 8px 16px;
@@ -51,7 +51,7 @@
 }
 
 .btn-submit {
-    background: #2563eb;
+    background: var(--lt-primary);
     color: white;
     border: none;
     padding: 8px 16px;

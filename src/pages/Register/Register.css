@@ -4,7 +4,7 @@
     justify-content:center;
     align-items:center;
     min-height:100vh;
-    background:#f4f6f9;
+    background:var(--lt-bg);
 
 }
 
@@ -31,7 +31,7 @@
     width:100%;
     padding:12px;
     margin-bottom:15px;
-    border:1px solid #ddd;
+    border:1px solid var(--lt-border);
     border-radius:6px;
     font-size:15px;
 
@@ -41,7 +41,7 @@
 .register-form select:focus{
 
     outline:none;
-    border-color:#2563eb;
+    border-color:var(--lt-primary);
 
 }
 
@@ -49,7 +49,7 @@
 
     width:100%;
     padding:12px;
-    background:#2563eb;
+    background:var(--lt-primary);
     color:white;
     border:none;
     border-radius:6px;
@@ -60,7 +60,7 @@
 
 .register-form button:hover{
 
-    background:#1d4ed8;
+    background:var(--lt-primary-hover);
 
 }
 
@@ -82,6 +82,6 @@
 
     text-decoration:none;
     margin-left:5px;
-    color:#2563eb;
+    color:var(--lt-primary);
 
 }

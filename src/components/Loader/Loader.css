@@ -8,8 +8,8 @@
 .loader{
     width:40px;
     height:40px;
-    border:5px solid #ddd;
-    border-top:5px solid #2563eb;
+    border:5px solid var(--lt-border);
+    border-top:5px solid var(--lt-primary);
     border-radius:50%;
     animation:spin 1s linear infinite;
 }

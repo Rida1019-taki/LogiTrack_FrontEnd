@@ -10,7 +10,7 @@
 
 .table th{
 
-    background:#2563eb;
+    background:var(--lt-primary);
 
     color:white;
 
@@ -22,13 +22,13 @@
 
     padding:12px;
 
-    border-bottom:1px solid #ddd;
+    border-bottom:1px solid var(--lt-border);
 
 }
 
 .table tr:hover{
 
-    background:#f8f9fa;
+    background:var(--lt-bg);
 
 }
 
@@ -36,7 +36,7 @@
 
     text-decoration:none;
 
-    color:#2563eb;
+    color:var(--lt-primary);
 
     margin-right:10px;
 
@@ -58,7 +58,7 @@
 
 .delete{
 
-    background:#ef4444;
+    background:var(--lt-danger);
 
     color:white;
 

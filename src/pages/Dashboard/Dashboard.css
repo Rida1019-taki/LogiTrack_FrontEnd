@@ -1,7 +1,7 @@
 .dashboard-layout {
     display: flex;
     min-height: calc(100vh - 60px);
-    background-color: #f8fafc;
+    background-color: var(--lt-bg);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -21,13 +21,13 @@
 .dashboard-content h1 {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--lt-text-heading);
     margin: 0;
 }
 
 .role-badge {
-    background-color: #e2e8f0;
-    color: #334155;
+    background-color: var(--lt-border);
+    color: var(--lt-text);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -38,14 +38,14 @@
 .dashboard-content h2 {
     font-size: 1.25rem;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--lt-text-heading);
     margin-top: 30px;
     margin-bottom: 15px;
 }
 
 .dashboard-content hr {
     border: none;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--lt-border);
     margin: 25px 0;
 }
 
@@ -60,7 +60,7 @@
     background: #ffffff;
     padding: 20px 24px;
     border-radius: 12px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid var(--lt-border-soft);
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -72,7 +72,7 @@
 
 .dashboard-card h3 {
     font-size: 0.95rem;
-    color: #64748b;
+    color: var(--lt-muted);
     font-weight: 500;
     margin: 0 0 10px 0;
 }
@@ -80,7 +80,7 @@
 .dashboard-card .value {
     font-size: 2rem;
     font-weight: 700;
-    color: #2563eb;
+    color: var(--lt-primary);
     margin: 0;
 }
 
@@ -95,7 +95,7 @@
     background: #ffffff;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid var(--lt-border-soft);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
 }
 
@@ -104,15 +104,15 @@
 }
 
 .top-product-card {
-    background-color: #f8fafc;
+    background-color: var(--lt-bg);
     padding: 16px;
     border-radius: 8px;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid var(--lt-primary);
 }
 
 .top-product-card p {
     margin: 8px 0;
-    color: #334155;
+    color: var(--lt-text);
     font-size: 0.95rem;
 }
 
@@ -124,21 +124,21 @@
 }
 
 .dashboard-table th {
-    background-color: #f8fafc;
-    color: #475569;
+    background-color: var(--lt-bg);
+    color: var(--lt-muted);
     font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     text-align: left;
     padding: 12px 16px;
-    border-bottom: 2px solid #e2e8f0;
+    border-bottom: 2px solid var(--lt-border);
 }
 
 .dashboard-table td {
     padding: 14px 16px;
-    border-bottom: 1px solid #f1f5f9;
-    color: #1e293b;
+    border-bottom: 1px solid var(--lt-border-soft);
+    color: var(--lt-text-heading);
     font-size: 0.95rem;
 }
 
@@ -147,7 +147,7 @@
 }
 
 .dashboard-table tr:hover td {
-    background-color: #f8fafc;
+    background-color: var(--lt-bg);
 }
 
 .status-pill {
@@ -175,13 +175,13 @@
 }
 
 .status-pill.annulee {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: var(--lt-danger-soft);
+    color: var(--lt-danger-hover);
 }
 
 .badge-stock-danger {
-    background-color: #fee2e2;
-    color: #dc2626;
+    background-color: var(--lt-danger-soft);
+    color: var(--lt-danger);
     padding: 2px 8px;
     border-radius: 6px;
     font-weight: 600;
@@ -189,7 +189,7 @@
 }
 
 .no-data {
-    color: #94a3b8;
+    color: var(--lt-faint);
     font-style: italic;
     font-size: 0.9rem;
     margin-top: 10px;

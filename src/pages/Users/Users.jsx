@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 import Loader from "../../components/Loader/Loader";
 import userService from "../../services/userService"; 
 
@@ -32,7 +32,7 @@ export default function Users() {
         <>
             <Navbar />
             <div className="layout">
-                <Sidebar />
+
                 <main className="content">
                     <div className="top">
                         <h2>Gestion des Utilisateurs</h2>

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 import Loader from "../../components/Loader/Loader";
 import ConfirmDialog from "../../components/ConfirmDialog/ConfirmDialog";
 
@@ -141,7 +141,7 @@ export default function Orders() {
             <Navbar />
 
             <div className="layout">
-                <Sidebar />
+
 
                 <main className="content">
 

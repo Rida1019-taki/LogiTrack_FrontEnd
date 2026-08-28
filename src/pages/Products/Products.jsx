@@ -2,7 +2,7 @@ import "./Products.css";
 import { useEffect, useState } from "react";
 
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 
 import ProductList from "../../components/ProductList/ProductList";
 import AddProductForm from "../../components/ProductForm/ProductForm";
@@ -223,7 +223,7 @@ export default function Products() {
 
             <div className="layout">
 
-                <Sidebar />
+
 
                 <main className="content">
 

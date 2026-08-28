@@ -7,12 +7,12 @@
 .orders-table td {
     padding: 14px 16px;
     text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--lt-border);
 }
 
 .orders-table th {
     font-weight: 600;
-    background: #f8fafc;
+    background: var(--lt-bg);
 }
 
 .order-actions {
@@ -23,24 +23,24 @@
 
 .sort-select {
     padding: 9px 14px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--lt-border-strong);
     border-radius: 6px;
     background: white;
-    color: #374151;
+    color: var(--lt-text);
     font-size: 14px;
     cursor: pointer;
     outline: none;
 }
 
 .sort-select:focus {
-    border-color: #2563eb;
+    border-color: var(--lt-primary);
 }
 
 .order-actions button {
     padding: 10px 16px;
     border: none;
     border-radius: 6px;
-    background: #2563eb;
+    background: var(--lt-primary);
     color: white;
     font-size: 14px;
     cursor: pointer;
@@ -48,12 +48,12 @@
 }
 
 .order-actions button:hover {
-    background: #1d4ed8;
+    background: var(--lt-primary-hover);
 }
 
 .status-select {
     padding: 7px 10px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--lt-border-strong);
     border-radius: 5px;
     background: white;
     cursor: pointer;
@@ -75,21 +75,21 @@
 }
 
 .btn-view {
-    background: #2563eb;
+    background: var(--lt-primary);
     color: white;
 }
 
 .btn-view:hover {
-    background: #1d4ed8;
+    background: var(--lt-primary-hover);
 }
 
 .btn-delete {
-    background: #dc2626;
+    background: var(--lt-danger);
     color: white;
 }
 
 .btn-delete:hover {
-    background: #b91c1c;
+    background: var(--lt-danger-hover);
 }
 
 .pagination {
@@ -104,23 +104,23 @@
     padding: 8px 15px;
     border: none;
     border-radius: 6px;
-    background: #2563eb;
+    background: var(--lt-primary);
     color: white;
     cursor: pointer;
 }
 
 .pagination button:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: var(--lt-primary-hover);
 }
 
 .pagination button:disabled {
-    background: #cbd5e1;
+    background: var(--lt-border-strong);
     cursor: not-allowed;
 }
 
 .pagination span {
     font-size: 14px;
-    color: #374151;
+    color: var(--lt-text);
 }
 
 @media (max-width: 768px) {

@@ -54,7 +54,7 @@
 
 .dialog-buttons button:first-child{
 
-    background:#2563eb;
+    background:var(--lt-primary);
 
     color:white;
 
@@ -62,7 +62,7 @@
 
 .dialog-buttons button:last-child{
 
-    background:#ef4444;
+    background:var(--lt-danger);
 
     color:white;
 

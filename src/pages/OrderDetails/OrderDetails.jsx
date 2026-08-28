@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import Navbar from "../../components/Navbar/Navbar";
-import Sidebar from "../../components/Sidebar/Sidebar";
+
 import Loader from "../../components/Loader/Loader";
 
 import orderService from "../../services/orderService";
@@ -100,7 +100,7 @@ export default function OrderDetails() {
 
                 <div className="layout">
 
-                    <Sidebar />
+
 
                     <main className="content">
 
@@ -128,7 +128,7 @@ export default function OrderDetails() {
 
             <div className="layout">
 
-                <Sidebar />
+
 
                 <main className="content">
 

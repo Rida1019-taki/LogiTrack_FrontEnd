@@ -13,7 +13,7 @@
 
 .top button {
     padding: 10px 16px;
-    background: #2563eb;
+    background: var(--lt-primary);
     color: white;
     border: none;
     border-radius: 6px;
@@ -21,13 +21,13 @@
 }
 
 .top button:hover {
-    background: #1d4ed8;
+    background: var(--lt-primary-hover);
 }
 
 .top input,
 .top select {
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--lt-border-strong);
     border-radius: 6px;
 }
 

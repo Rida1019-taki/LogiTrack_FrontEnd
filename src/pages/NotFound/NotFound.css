@@ -10,7 +10,7 @@
 
     align-items:center;
 
-    background:#f8fafc;
+    background:var(--lt-bg);
 
 }
 
@@ -18,7 +18,7 @@
 
     font-size:80px;
 
-    color:#2563eb;
+    color:var(--lt-primary);
 
     margin-bottom:10px;
 
@@ -34,7 +34,7 @@
 
     padding:12px 25px;
 
-    background:#2563eb;
+    background:var(--lt-primary);
 
     color:white;
 

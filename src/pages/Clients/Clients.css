@@ -1,10 +1,10 @@
 :root {
-  --primary-color: #2563eb;
-  --primary-hover: #1d4ed8;
-  --bg-color: #f8fafc;
-  --card-bg: #ffffff;
-  --text-color: #1e293b;
-  --border-color: #e2e8f0;
+  --primary-color: var(--lt-primary);
+  --primary-hover: var(--lt-primary-hover);
+  --bg-color: var(--lt-bg);
+  --card-bg: var(--lt-surface);
+  --text-color: var(--lt-text-heading);
+  --border-color: var(--lt-border);
   --radius: 8px;
 }
 

@@ -12,7 +12,7 @@
 
 .dashboard-card h3{
 
-    color:#64748b;
+    color:var(--lt-muted);
 
     margin-bottom:10px;
 
@@ -20,7 +20,7 @@
 
 .dashboard-card h1{
 
-    color:#2563eb;
+    color:var(--lt-primary);
 
     font-size:32px;
 
