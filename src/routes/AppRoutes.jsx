@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "../pages/Login/Login";
-import Register from "../pages/Register/Register";
+import Landing from "../pages/Landing/Landing";
 import Dashboard from "../pages/Dashboard/Dashboard";
 
 import Clients from "../pages/Clients/Clients";
@@ -29,17 +29,12 @@ export default function AppRoutes() {
 
             <Route
                 path="/"
-                element={<Navigate to="/dashboard" replace />}
+                element={<Landing />}
             />
 
             <Route
                 path="/login"
                 element={<Login />}
-            />
-
-            <Route
-                path="/register"
-                element={<Register />}
             />
 
             <Route

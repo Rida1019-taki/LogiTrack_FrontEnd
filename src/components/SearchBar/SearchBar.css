@@ -5,11 +5,14 @@
   width: 100%;
   max-width: 400px;
   font-family: system-ui, -apple-system, sans-serif;
+  position: relative;
 }
+
+.search-bar-icon { position:absolute; left:12px; color:#94a3b8; pointer-events:none; }
 
 .search-bar input {
   flex: 1;
-  padding: 10px 14px;
+  padding: 10px 14px 10px 38px;
   font-size: 14px;
   color: var(--lt-text-heading);
   background-color: #ffffff;
@@ -32,9 +35,9 @@
   padding: 10px 16px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--lt-text-heading);
-  background-color: var(--lt-border-soft);
-  border: 1px solid var(--lt-border-strong);
+  color: #ffffff;
+  background-color: var(--lt-primary);
+  border: 1px solid var(--lt-primary);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -42,8 +45,8 @@
 }
 
 .search-bar button:hover {
-  background-color: var(--lt-border);
-  border-color: var(--lt-faint);
+  background-color: var(--lt-primary-hover);
+  border-color: var(--lt-primary-hover);
 }
 
 .search-bar button:active {

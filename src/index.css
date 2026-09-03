@@ -29,19 +29,19 @@
   /* ── LogiTrack Design Tokens ───────────────────────────────
      Palette SaaS / ERP logistique : navy + blanc + light gray
      + slate. Couleurs fonctionnelles utilisées avec parcimonie. */
-  --lt-primary:          #1e3a5f;
-  --lt-primary-hover:    #16304f;
-  --lt-primary-active:   #112840;
-  --lt-primary-soft:     #e9eff8;
-  --lt-primary-soft-text:#335279;
+  --lt-primary:          #172554;
+  --lt-primary-hover:    #0f172a;
+  --lt-primary-active:   #0b1120;
+  --lt-primary-soft:     #eff6ff;
+  --lt-primary-soft-text:#1e40af;
 
-  --lt-bg:               #f5f7fa;
+  --lt-bg:               #f7f8fa;
   --lt-surface:          #ffffff;
   --lt-surface-hover:    #f8f9fb;
 
-  --lt-text-heading:     #172033;
-  --lt-text:             #344054;
-  --lt-muted:            #667085;
+  --lt-text-heading:     #111827;
+  --lt-text:             #374151;
+  --lt-muted:            #6b7280;
   --lt-faint:            #98a2b3;
 
   --lt-border:           #e4e7ec;
@@ -62,6 +62,46 @@
   --lt-danger:           #d92d20;
   --lt-danger-hover:     #b42318;
   --lt-danger-soft:      #fef3f2;
+}
+
+/* Shared enterprise UI layer for the existing pages and components. */
+.layout {
+  margin-left: 16rem;
+  min-height: calc(100vh - 4rem) !important;
+  background: #f7f8fa !important;
+}
+
+/* Pages that already use the shared navbar but do not have the legacy .layout wrapper. */
+header + main.min-h-screen { margin-left: 16rem; min-height: calc(100vh - 4rem) !important; }
+
+.content { max-width: 1440px; margin: 0 auto; width: 100%; }
+
+.page, .table-container, .dashboard-section, .dashboard-card {
+  border-color: #e5e7eb !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .03) !important;
+}
+
+.page { border-radius: 12px !important; }
+
+.top h2 { font-size: 20px; letter-spacing: -.025em; color: #111827; }
+
+.sort-select, .status-select, input, select, textarea {
+  border-color: #dbe1ea !important;
+  border-radius: 8px !important;
+}
+
+.sort-select:focus, .status-select:focus, input:focus, select:focus, textarea:focus {
+  outline: 3px solid rgba(37, 99, 235, .12) !important;
+  border-color: #2563eb !important;
+}
+
+.modal-overlay { background: rgba(15, 23, 42, .38) !important; backdrop-filter: blur(3px); }
+.modal { border-radius: 14px !important; box-shadow: 0 24px 60px rgba(15, 23, 42, .18) !important; }
+
+@media (max-width: 767px) {
+  .layout { margin-left: 0; }
+  header + main.min-h-screen { margin-left: 0; }
+  .content { padding: 16px !important; }
 }
 
 @layer base {

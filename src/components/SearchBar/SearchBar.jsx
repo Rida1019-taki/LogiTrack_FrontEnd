@@ -1,4 +1,5 @@
 import "./SearchBar.css";
+import { Search } from "lucide-react";
 
 export default function SearchBar({
 
@@ -25,6 +26,8 @@ export default function SearchBar({
     return (
 
         <div className="search-bar">
+
+            <Search className="search-bar-icon" size={17} />
 
             <input
                 type="text"

@@ -4,7 +4,8 @@
 
     inset:0;
 
-    background:rgba(0,0,0,.4);
+    background:rgba(15,23,42,.38);
+    backdrop-filter:blur(3px);
 
     display:flex;
 
@@ -20,7 +21,8 @@
 
     padding:25px;
 
-    border-radius:8px;
+    border-radius:14px;
+    box-shadow:0 24px 60px rgba(15,23,42,.18);
 
     width:350px;
 
