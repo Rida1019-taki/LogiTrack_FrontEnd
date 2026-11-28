@@ -1,293 +1,131 @@
-# LogiTrack Frontend
+<div align="center">
 
-## 1. Nom du projet
+# 📦 LogiTrack Web Dashboard
+### Modern Logistics & Supply Chain Operations Portal powered by React 19 & Vite
 
-**Nom du projet :** LogiTrack Frontend
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![React Router](https://img.shields.io/badge/React_Router-v7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![Docker](https://img.shields.io/badge/Docker-Nginx_Alpine-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Axios](https://img.shields.io/badge/Axios-JWT_Bearer_Auth-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
----
+<p align="center">
+  The official frontend dashboard for the <a href="https://github.com/Rida1019-taki/logitrack-api">LogiTrack Enterprise API</a>. Built with React 19, Tailwind CSS v4, and Vite to deliver high-density warehouse inventory monitoring, multi-item order fulfillment, and client profile management.
+</p>
 
-# 2. Présentation du projet
+[Key Modules](#-platform-modules) • [Full-Stack Flow](#-full-stack-ecosystem-flow) • [Docker Run](#-docker--quickstart) • [Author](#-author)
 
-LogiTrack Frontend est une application web développée avec React 19 et Vite permettant de gérer une plateforme logistique. Elle offre une interface moderne pour l'authentification, la gestion des clients, des produits et des commandes. L'application communique avec une API Spring Boot sécurisée par JWT afin de gérer les données en temps réel selon les rôles des utilisateurs.
-
----
-
-# 3. Problématique
-
-Les entreprises de logistique ont besoin d'une interface simple permettant de gérer efficacement leurs clients, leurs produits et leurs commandes tout en contrôlant les accès selon les rôles des utilisateurs.
-
-Cette application propose une interface sécurisée permettant de centraliser toutes les opérations de gestion et de faciliter le suivi des commandes.
-
----
-
-# 4. Fonctionnalités principales
-
-- Authentifier les utilisateurs avec JWT
-- Gérer les clients (CRUD)
-- Gérer les produits (CRUD)
-- Gérer les commandes
-- Rechercher et filtrer les données
-- Consulter les statistiques du tableau de bord
-- Protéger les routes selon le rôle utilisateur
-- Gérer la pagination et le tri des données
+</div>
 
 ---
 
-# 5. Technologies utilisées
+## 📌 Overview
 
-| Technologie | Utilisation dans le projet |
-|-------------|----------------------------|
-| React 19 | Développement de l'interface utilisateur |
-| Vite | Outil de développement et de build |
-| React Router DOM | Gestion de la navigation |
-| Axios | Communication avec l'API REST |
-| React Hook Form | Gestion des formulaires |
-| Yup | Validation des formulaires |
-| CSS3 | Mise en forme de l'interface |
-| Material UI | Composants graphiques |
-| Git & GitHub | Gestion des versions |
+**LogiTrack Web Dashboard** provides supply chain operators and warehouse dispatchers with an operational interface to manage clients, track catalog inventory levels, dispatch orders, and inspect low-stock threshold alerts in real time.
+
+Designed for high-throughput daily usage, it connects seamlessly to the **LogiTrack REST API**, executing secured requests with JWT authentication and granular error toasts.
 
 ---
 
-# 6. Installation et lancement
+## ✨ Key Features
 
-## 6.1 Prérequis
-
-- Node.js
-- npm
-- Git
-- Backend LogiTrack en cours d'exécution
-- VS Code ou IntelliJ IDEA
+- 📊 **Supply Chain Overview:** Real-time dashboards visualizing total order counts, inventory distribution, and top-selling products.
+- 📦 **Live Inventory Catalog:** Instant search and category-filtering over warehouse products with immediate visual indicators for low-stock warnings.
+- 🛒 **Interactive Order Builder:** Multi-item purchase order assembly linked to verified client accounts with automatic line-item computation.
+- 👥 **Customer Account Management:** Searchable client index with complete historical order ledgers and contact records.
+- 🔐 **JWT Session Security:** Token-injected Axios service layer ensuring role-governed data protection.
+- 🐳 **Production Docker Nginx Container:** Multi-stage Docker build ready for immediate cloud deployment.
 
 ---
 
-## 6.2 Cloner le dépôt
+## 🏗️ Full-Stack Ecosystem Flow
 
-```bash
-git clone https://github.com/Rida1019-taki/LogiTrack_FrontEnd.git
+```mermaid
+flowchart TD
+    User["Warehouse Operator / Dispatcher"]
+
+    subgraph FrontendPortal ["LogiTrack Web Dashboard (Port 80/5173)"]
+        UI["React 19 Shell + Tailwind CSS v4"]
+        Router["React Router v7 Navigation"]
+        Forms["React Hook Form + Yup Validation"]
+        Axios["Axios Interceptor (Bearer Token)"]
+    end
+
+    subgraph BackendEcosystem ["LogiTrack Microservices"]
+        CoreAPI["LogiTrack Core API (Port 8080)"]
+        NotifAPI["LogiTrack Notifications API (Port 8081)"]
+    end
+
+    Database[("MySQL Relational Database")]
+
+    User --> UI
+    UI --> Router
+    Router --> Forms
+    Forms --> Axios
+    Axios -->|JSON + JWT Token| CoreAPI
+    CoreAPI --> Database
+    CoreAPI -.->|Trigger Event| NotifAPI
 ```
 
 ---
 
-## 6.3 Ouvrir le dossier
+## 🧭 Platform Modules
 
-```bash
-cd LogiTrack_FrontEnd
-```
+| Route | View | Description |
+|:---|:---|:---|
+| `/login` | **Authentication** | Operator login with token issuance and persistent state |
+| `/dashboard` | **Operations Hub** | Key metrics, low-stock warnings, and recent order feeds |
+| `/clients` | **Client Directory** | List, search, register, and update client profiles |
+| `/products` | **Warehouse Inventory**| Catalog management, price filtering, and stock updates |
+| `/commandes` | **Order Fulfillment** | Multi-item order creation, status progression, and cancellation |
 
 ---
 
-## 6.4 Installer les dépendances
+## 🐳 Docker & Quickstart
+
+### Option 1: Run with Docker & Nginx (Production)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Rida1019-taki/logitrack-frontend.git
+cd logitrack-frontend
+
+# 2. Build image
+docker build -t logitrack-web .
+
+# 3. Run container
+docker run -d -p 80:80 --name logitrack-ui logitrack-web
+```
+
+Navigate to `http://localhost`.
+
+---
+
+### Option 2: Local Development Setup
 
 ```bash
 npm install
-```
-
----
-
-## 6.5 Variables d'environnement
-
-Créer un fichier `.env`
-
-```env
-VITE_API_URL=http://localhost:8080
-```
-
----
-
-## 6.6 Lancer le projet
-
-```bash
 npm run dev
 ```
 
----
-
-## 6.7 Ouvrir le projet
-
-```
-http://localhost:5173
-```
+Navigate to `http://localhost:5173`. Ensure the [LogiTrack Core API](https://github.com/Rida1019-taki/logitrack-api) is running on port `8080`.
 
 ---
 
-# 7. Captures d'écran
+## 👨‍💻 Author
 
-## Capture 1
+**Rida Taki**  
+*Full Stack & Mobile Developer | Java, Spring Boot, React, Flutter*
 
-### Login
-
-```md
-![Login](screenshots/login.png)
-```
-
-Cette capture montre la page de connexion.
+- 🌐 **Portfolio:** [www.ridataki.dev](https://www.ridataki.dev/)
+- 💼 **LinkedIn:** [linkedin.com/in/rida-taki-bb44a8350](https://www.linkedin.com/in/rida-taki-bb44a8350)
+- 🐙 **GitHub:** [@Rida1019-taki](https://github.com/Rida1019-taki)
+- ✉️ **Email:** [takirida72@gmail.com](mailto:takirida72@gmail.com)
 
 ---
 
-## Capture 2
-
-### Dashboard
-
-```md
-![Dashboard](screenshots/dashboard.png)
-```
-
-Cette capture montre le tableau de bord après authentification.
-
----
-
-# 8. Contribution personnelle
-
-J'ai développé l'ensemble de l'interface utilisateur avec React.
-
-J'ai implémenté :
-
-- l'authentification JWT ;
-- les Axios Interceptors ;
-- les Auth Guard et Role Guard ;
-- la gestion des clients ;
-- la gestion des produits ;
-- la gestion des commandes ;
-- la pagination ;
-- la recherche et le filtrage ;
-- le tableau de bord ;
-- l'intégration avec l'API Spring Boot.
-
----
-
-# 9. Difficultés rencontrées
-
-## Difficulté 1
-
-### Problème rencontré
-
-Protéger les routes selon les rôles utilisateur.
-
-### Recherches / Tests
-
-Étude de React Router DOM, JWT et Protected Routes.
-
-### Solution
-
-Création des composants ProtectedRoute et RoleGuard.
-
-### Ce que j'ai appris
-
-La sécurisation des routes côté client avec React.
-
----
-
-## Difficulté 2
-
-### Problème rencontré
-
-Gestion automatique des erreurs HTTP.
-
-### Recherches / Tests
-
-Utilisation des Axios Interceptors.
-
-### Solution
-
-Création d'une configuration Axios centralisée permettant d'ajouter automatiquement le JWT et de gérer les erreurs 401, 403, 404 et 500.
-
-### Ce que j'ai appris
-
-L'utilisation des intercepteurs Axios pour centraliser la communication avec l'API.
-
----
-
-# 10. Améliorations possibles
-
-- Ajouter un mode sombre.
-- Ajouter des graphiques interactifs pour les statistiques.
-- Ajouter des tests unitaires.
-- Déployer l'application sur Vercel.
-
-Ces améliorations permettront d'améliorer l'expérience utilisateur, la qualité du projet et sa disponibilité en ligne.
-
----
-
-# Architecture des pages
-
-- Login
-- Register
-- Dashboard
-- Clients
-- ClientDetails
-- ClientForm
-- Products
-- ProductDetails
-- ProductForm
-- Orders
-- OrderDetails
-- OrderForm
-- Users
-- Profile
-- AccessDenied
-- NotFound
-
----
-
-# Composants
-
-- Navbar
-- Sidebar
-- DashboardCard
-- ClientList
-- ClientForm
-- ProductList
-- ProductForm
-- OrderList
-- OrderForm
-- Pagination
-- SearchBar
-- StatusFilter
-- ProtectedRoute
-- RoleGuard
-- Loader
-- ConfirmDialog
-- NotFound
-
----
-
-# Sécurité
-
-L'application utilise :
-
-- JWT Authentication
-- Axios Request Interceptor
-- Axios Response Interceptor
-- Protected Routes
-- Role Guard
-- Gestion automatique des erreurs HTTP (401, 403, 404, 500)
-- Déconnexion automatique lorsque le JWT expire.
-
----
-
-# Fonctionnalités du Dashboard
-
-- Nombre de clients
-- Nombre de produits
-- Nombre de commandes
-- Nombre de commandes en attente
-- Nombre de commandes expédiées
-- Nombre de commandes livrées
-- Produits avec stock faible
-- Produit le plus commandé
-- Commandes récentes
-
----
-
-# Auteur
-
-**Rida Taki**
-
-Développeur Full-Stack Java | Spring Boot | React | Mobile
-
-GitHub : https://github.com/Rida1019-taki
-
-LinkedIn : *(ajoutez votre profil LinkedIn)*
-
-Portfolio : *(ajoutez le lien de votre portfolio)*
+<div align="center">
+  <sub>Built with ❤️ by Rida Taki. If you found this repository useful, consider giving it a ⭐!</sub>
+</div>
